@@ -242,8 +242,14 @@ const Reading = (() => {
       synthesis = changes.join(" ") + tr(" Unten findest du beide Deutungen in zeitlicher Reihenfolge.",
         " Ниже приведены оба толкования в порядке смены знаков.");
     }
-    const trio = [[tr("Sonnenzeichen", "Знак Солнца"), signText(sun)], [tr("Mondzeichen", "Знак Луны"), signText(moon)]];
-    if (data.asc !== null) trio.push([tr("Aszendent", "Асцендент"), signs[Sky.sign(data.asc)]]);
+    // Je Eintrag: Name, Text, mögliche Zeichen in zeitlicher Reihenfolge
+    const rising = data.asc !== null ? [Sky.sign(data.asc)] : [...new Set(data.range?.windows.map(w => w.zodiac))];
+    const trio = [
+      [tr("Sonnenzeichen", "Знак Солнца"), signText(sun), sun.signs],
+      [tr("Mondzeichen", "Знак Луны"), signText(moon), moon.signs],
+      [tr("Aszendent", "Асцендент"), !rising.length ? tr("noch offen", "пока неизвестен")
+        : rising.length > 2 ? tr("mehrere möglich", "несколько вариантов") : signText({ signs: rising }), rising]
+    ];
     return { title, synthesis, trio };
   }
 

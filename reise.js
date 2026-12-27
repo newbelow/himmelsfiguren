@@ -47,6 +47,7 @@ const Reise = (() => {
     const jahr = element("kt-jahr");
     element("kt-tag").textContent = new Intl.DateTimeFormat(language, { timeZone: "UTC", day: "numeric", month: "long" }).format(geburt);
 
+    Sternenhimmel.reise(data);
     function zeichne(p) {
       const rest = (1 - p) * 360;
       const s = ursprung - sonne + rest * 5;
@@ -55,6 +56,7 @@ const Reise = (() => {
       const dunkel = Math.min(1, Math.max(0, .5 + Math.sin(s * Math.PI / 180) * 2.2));
       element("nacht").style.opacity = dunkel;
       element("nacht-land").style.opacity = dunkel * .45;
+      Sternenhimmel.reisebild(rest * 5, dunkel, [[...ort(s), 62 * klein + 4], [...ort(ursprung - mond + rest * 5), 44 * klein + 4]]);
       ring.setAttribute("transform", `rotate(${rest * 2} 360 360)`);
       jahr.textContent = Math.round(vonJahr + (bisJahr - vonJahr) * p);
     }
@@ -93,6 +95,7 @@ const Reise = (() => {
     rad.classList.remove("baut", "angekommen", "offen", "aufgang", "linien");
     rad.style.transform = rad.style.transition = "";
     element("nacht").style.opacity = element("nacht-land").style.opacity = "";
+    Sternenhimmel.reiseende();
     element("kt-ring").removeAttribute("transform");
     element("kt-tueren").setAttribute("hidden", "");
     element("kt-tueren").replaceChildren();

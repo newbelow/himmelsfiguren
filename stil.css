@@ -55,10 +55,6 @@ body {
 .himmel1 { stop-color: var(--h1) } .himmel2 { stop-color: var(--h2) } .himmel3 { stop-color: var(--h3) } .himmel4 { stop-color: var(--h4) }
 .nacht1 { stop-color: var(--n1) } .nacht2 { stop-color: var(--n2) } .nacht3 { stop-color: var(--n3) }
 .nacht4 { stop-color: var(--n4) } .nacht5 { stop-color: var(--n5) } .nacht6 { stop-color: var(--n6) }
-.milch { fill: var(--kiri); opacity: .085 }
-.sterne { fill: var(--washi); stroke: var(--washi) }
-.sterne .bild-linie { fill: none; stroke-width: 1.3; opacity: .5 }
-.sterne .bild-stern { stroke: none }
 .dunst { opacity: .5 }
 #nacht-land { opacity: 0 }
 #weite { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none }
@@ -67,12 +63,17 @@ body {
 #bahnen .bahn { fill: none; stroke: var(--washi); stroke-width: 1.6; opacity: .34 }
 #bahnen .teilung { fill: none; stroke: var(--karashi); stroke-width: 7; stroke-dasharray: .35 1.65; opacity: .5 }
 #bahnen .teilung.fein { stroke: var(--washi); stroke-width: 5; stroke-dasharray: .25 3.75; opacity: .45 }
-.wandel { position: absolute; left: 50%; top: 50%; width: var(--g); height: var(--g); margin: calc(var(--g) / -2); transform: rotate(var(--w)) translateX(var(--r)) rotate(calc(-1 * var(--w))); animation: umlauf var(--t) linear infinite }
-@keyframes umlauf { to { transform: rotate(calc(var(--w) - 360deg)) translateX(var(--r)) rotate(calc(360deg - var(--w))) } }
 #funkeln { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none }
 #funkeln svg { position: absolute; fill: var(--washi); stroke: none; animation: glimmen 4.8s calc(var(--i) * -1.7s) ease-in-out infinite }
+#funkeln.dreht svg, body.reise #funkeln { opacity: 0; animation: none }
 @keyframes glimmen { 50% { opacity: .2; transform: scale(.65) } }
 #funkeln i { position: absolute; left: 46%; top: 3%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--washi)); opacity: 0; animation: schnuppe 19s 5s linear infinite }
+/* Unten auf der Seite steht, welcher Himmel gerade zu sehen ist. */
+#himmelszeile { position: absolute; inset: auto 0 12px; padding: 0 16px; text-align: center; color: var(--washi); font: italic 400 15px/1.5 var(--serif); text-shadow: 0 0 4px var(--berg-vorn), 0 0 8px var(--berg-vorn); text-wrap: balance }
+#himmel-auf { display: inline-block; margin-left: 10px; font: 600 15px/1.5 var(--sans); color: var(--karashi) }
+.himmelblick :is(#orakel, #weite) { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s }
+#orakel, #weite { transition: opacity .5s }
+body.result #himmelszeile { display: none }
 @keyframes schnuppe { 0% { opacity: 0; transform: rotate(24deg) translateX(0) } .8% { opacity: .95 } 4% { opacity: 0; transform: rotate(24deg) translateX(46vw) } 100% { opacity: 0; transform: rotate(24deg) translateX(46vw) } }
 body.result:not(.reise) .landschaft, body.result :is(#weite, #funkeln), body:not(.reise) :is(#gestirne, #reise-weiter) { display: none }
 body.result header { background: var(--umi-tief); border-bottom: 3px solid var(--sumi) }
@@ -360,7 +361,7 @@ form .primary { margin-top: 20px }
 @keyframes drucken { from { opacity: 0; transform: translate(9px, -7px) } 60% { opacity: 1; transform: translate(-1.5px, 1px) } to { opacity: 1; transform: none } }
 
 /* Bewegung: der Arm hebt die Ähre, dann erwacht der Stern */
-#szene :is(.arm, .aermel, .garbe, .kopf, .haar, .atmen, .halm, .straehne) { transform-box: view-box }
+:is(#szene, .rund) :is(.arm, .aermel, .garbe, .kopf, .haar, .atmen, .halm, .straehne) { transform-box: view-box }
 .arm { transform-origin: 180px 208px; transform: rotate(34deg) }
 .aermel { transform-origin: 226px 184px; transform: rotate(-24deg) }
 .garbe { transform-origin: 238px 194px; transform: rotate(-8deg) }
@@ -466,9 +467,9 @@ body.reise :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .
 body.reise .summary .wheel { z-index: 2 }
 body.landet .landschaft { opacity: 0; transition: opacity .8s }
 body.landet :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .end) { opacity: 1; transition: opacity .6s .35s }
-body.landet #trio div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) ease-out both }
-#trio div:nth-child(2) { --i: 1 }
-#trio div:nth-child(3) { --i: 2 }
+body.landet #trio > div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) ease-out both }
+#trio > div:nth-child(2) { --i: 1 }
+#trio > div:nth-child(3) { --i: 2 }
 @keyframes stempeln { from { opacity: 0; scale: 1.35 } 70% { scale: .97 } to { opacity: 1; scale: 1 } }
 #reise-weiter {
   position: fixed;
@@ -487,7 +488,7 @@ body.landet #trio div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) e
 body.landet #reise-weiter { opacity: 0 }
 @media (prefers-reduced-motion: reduce) {
   #ring, .tuer { transition: none }
-  #sternblatt, .halm, .wandel, #funkeln * { animation: none }
+  #sternblatt, .halm, #funkeln * { animation: none }
   .spielt :is(.strich, .farbe, .arm, .aermel, .garbe, .kopf, .spica > *, .sternlinie, .sternpunkt, .lid.auf) { animation-duration: .01s; animation-delay: 0s; animation-iteration-count: 1 }
   .spielt :is(.haar, .spreu, .lid.zu, .flamme, .hauch, .ring, .tropfen, .fluss, .sehne), .gezeit { animation: none }
   :is(.gelenk, .auftritt, .ausgleich, .pfeil) { transform: none; animation: none !important }
@@ -594,9 +595,27 @@ dialog p, #reading p { line-height: 1.62; margin: 10px 0 }
 .summary h1 { font-size: clamp(45px,4.7vw,72px); margin: 22px 0 }
 #moment, #uncertain { color: var(--leise); line-height: 1.65; max-width: 515px }
 #uncertain { margin-top: 16px; color: var(--akzent) }
-#trio { display: grid; grid-template-columns: repeat(auto-fit,minmax(115px,1fr)); max-width: 560px; margin-top: 34px; gap: 16px }
-#trio span { font-size: 16px; color: var(--leise) }
-#trio strong { display: block; color: var(--akzent); font: 500 clamp(26px,2.4vw,37px)/1.2 var(--serif); margin-top: 3px }
+#trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; margin-top: 30px; gap: 22px }
+.klang { text-align: center; min-width: 0 }
+.klang > span { display: block; font-size: 16px; color: var(--leise) }
+.klang > strong { display: block; color: var(--akzent); font: 500 clamp(23px,2vw,30px)/1.15 var(--serif); margin-top: 2px; text-wrap: balance }
+.paar { position: relative; aspect-ratio: 1; margin-bottom: 20px }
+/* Rahmen wie am Rad und am Eingabekasten: dunkler Ring, Gradleiste, dunkler Ring */
+.rund {
+  position: absolute;
+  inset: 0;
+  padding: 7px;
+  border-radius: 50%;
+  border: 4px solid var(--sumi);
+  background: repeating-conic-gradient(var(--karashi) 0 7.5deg, var(--washi) 7.5deg 15deg);
+}
+.rund svg { display: block; width: 100%; height: 100%; border: 3px solid var(--sumi); border-radius: 50%; stroke: none; stroke-width: 1; overflow: hidden; background: var(--umi-tief) }
+.doppelt .rund { inset: 0 30% 30% 0; padding: 5px }
+.doppelt .rund + .rund { inset: 30% 0 0 30% }
+.marke { position: absolute; left: 50%; bottom: -15px; width: 38px; height: 38px; margin-left: -19px; padding: 5px; border-radius: 50%; background: var(--washi); border: 3px solid var(--sumi); color: var(--sumi); stroke-width: 1.8 }
+.ruht * { animation-play-state: paused !important }
+:root[data-theme=dark] :is(.rund, .marke) { border-color: var(--nagisa) }
+:root[data-theme=dark] .marke { background: var(--umi-tief); color: var(--washi) }
 #reading { max-width: 1000px; margin: auto }
 #reading section, #reading details { border-top: 1px solid var(--linie); padding: 36px 0 }
 #reading h2 { margin-bottom: 22px; font-size: clamp(35px,3vw,46px) }
@@ -649,7 +668,8 @@ th { font-weight: 500; color: var(--akzent) }
   .control button { width: 40px }
   .control svg { width: 18px }
   .subtitle { font-size: 16px }
-  #trio { gap: 13px }
+  #trio { gap: 12px }
+  .klang > strong { font-size: 20px }
   .summary h1 { font-size: 39px }
 }
 @media (max-width: 730px) {
@@ -711,9 +731,12 @@ th { font-weight: 500; color: var(--akzent) }
   .privacy { font-size: 14px; margin-top: 13px }
   #art { width: 96vw; margin: 0 calc(50% - 48vw) }
   .summary > div:first-child { padding: 35px 0 18px }
-  #trio { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); gap: 12px }
-  #trio strong { font-size: clamp(21px,5.6vw,27px) }
-  #trio span { font-size: 14px }
+  /* Auf schmalen Seiten steht die Sonne groß über Mond und Aszendent. */
+  #trio { grid-template-columns: 1fr 1fr; gap: 24px 16px }
+  .klang:first-child { grid-column: 1 / -1 }
+  .klang:first-child .paar { width: 64%; margin-inline: auto }
+  .klang > strong { font-size: 24px }
+  .klang:first-child > strong { font-size: 32px }
   .summary .wheel { width: 108%; order: -1; margin-top: 18px }
   #reading article { grid-template-columns: auto; gap: 11px; padding: 13px 0 }
   #reading .lead { font-size: 17px }
@@ -752,8 +775,6 @@ th { font-weight: 500; color: var(--akzent) }
   :lang(ru) label { font-size: 14px }
   :lang(ru) .pair { grid-template-columns: 1fr 1fr }
   :lang(ru) #time-info svg { width: 13px }
-  #trio { display: flex; flex-wrap: wrap; gap: 14px 20px }
-  #trio div { flex: auto }
   #reading td, #reading th { font-size: 14px }
   #reading td:nth-child(3) { min-width: 43px }
   .summary h1 { font-size: 34px }
@@ -771,10 +792,17 @@ th { font-weight: 500; color: var(--akzent) }
 }
 @media print {
   :root { color-scheme: light; --page: 100%; --akzent: #8a4a24; --text: #111; --leise: #333; --linie: #bbb; --blatt: white; --auswahl: white }
-  body, #reading p, #moment, #trio span { color: #111; background: white; font-size: 10.5pt }
+  body, #reading p, #moment, .klang > span { color: #111; background: white; font-size: 10.5pt }
   header, .landschaft, #weite, #funkeln, .end, .toolbar { display: none }
-  .summary { grid-template-columns: 60% 40% }
-  .summary .wheel { print-color-adjust: exact }
+  .summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+  .summary .wheel { order: 0; width: 100%; margin: 0 }
+  #trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+  .klang { break-inside: avoid }
+  .klang:first-child { grid-column: auto }
+  .klang:first-child .paar { width: auto }
+  .klang > span { font-size: 8pt }
+  .klang > strong, .klang:first-child > strong { font-size: 13pt }
+  .summary .wheel, #trio { print-color-adjust: exact }
   #result-daylight { background: white; border-color: var(--linie) }
   body.result :is(#year-report, #natal-report) { display: block !important }
   .report-switch, #asc-windows summary::after { display: none }

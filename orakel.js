@@ -340,6 +340,8 @@ function updateDaylight() {
   byId("estimate-label").hidden = empty;
   const stamp = readDate(true);
   const place = readPlace(true);
+  const minutes = range ? undefined : localTime(0, timeField.value.trim());
+  Sternenhimmel.zeige(Number.isNaN(stamp) ? undefined : stamp, minutes === undefined ? undefined : minutes / 60000, place && { ...place, name: selected ? label(selected) : place.name });
   daylightPanel.hidden = stamp === undefined || !place || (!empty && !estimated.checked);
   byId("time-hint").hidden = range || !empty || !daylightPanel.hidden;
   if (daylightPanel.hidden) {
@@ -460,7 +462,7 @@ function showResult(data, refocus = true) {
   const panel = byId("result-daylight");
   panel.hidden = daylightPanel.hidden;
   panel.innerHTML = daylightPanel.innerHTML;
-  byId("trio").innerHTML = trio.map(([name, value]) => `<div><span>${name}</span><strong>${value}</strong></div>`).join("");
+  Dreiklang.zeichne(trio);
   byId("reading").innerHTML = Reading.interpret(data, synthesis);
   Wheel.drawChart(data);
   byId("orakel").hidden = true;
@@ -469,7 +471,12 @@ function showResult(data, refocus = true) {
   selectReport(!refocus && !byId("year-report").hidden);
   if (refocus) {
     window.scrollTo(0,0);
-    Reise.start(data, () => byId("result-title").focus({preventScroll:true}));
+    Reise.start(data, () => {
+      byId("result-title").focus({preventScroll:true});
+      Dreiklang.starte();
+    });
+  } else {
+    Dreiklang.starte();
   }
 }
 
@@ -508,7 +515,7 @@ function home(reset = false) {
   byId("orakel").hidden = false;
   document.body.classList.remove("result");
   byId("reading").replaceChildren();
-  byId("trio").replaceChildren();
+  Dreiklang.leere();
   byId("moment").textContent = "";
   byId("result-title").textContent = "";
   window.scrollTo(0,0);
@@ -521,6 +528,7 @@ let folded;
 window.addEventListener("beforeprint", () => {
   Reise.stop();
   if (currentChart) renderForecast();
+  Dreiklang.stillstand();
   folded = document.querySelectorAll("details:not([open])");
   for (const section of folded) section.open = true;
 });

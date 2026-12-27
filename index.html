@@ -9,22 +9,26 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <title>Geburtshimmel · Dein persönliches Horoskop</title>
   <link rel="icon" href="assets/signet.svg">
-  <link rel="stylesheet" href="stil.css">
-  <script defer src="lib/astronomy.js"></script>
-  <script defer src="himmel.js"></script>
-  <script defer src="sprache.js"></script>
-  <script defer src="russisch.js"></script>
-  <script defer src="deutung.js"></script>
-  <script defer src="jahr.js"></script>
-  <script defer src="tageslicht.js"></script>
-  <script defer src="firmament.js"></script>
-  <script defer src="figuren.js"></script>
-  <script defer src="tierkreis.js"></script>
-  <script defer src="sternenrad.js"></script>
-  <script defer src="lib/orte.js"></script>
-  <script defer src="eingabe.js"></script>
-  <script defer src="reise.js"></script>
-  <script defer src="orakel.js"></script>
+  <link rel="stylesheet" href="stil.css?v=f6ce5c26">
+  <script defer src="lib/astronomy.js?v=c5e4e5d5"></script>
+  <script defer src="himmel.js?v=25437511"></script>
+  <script defer src="sprache.js?v=1d8da81c"></script>
+  <script defer src="russisch.js?v=4527235c"></script>
+  <script defer src="deutung.js?v=9c59b753"></script>
+  <script defer src="jahr.js?v=bb9e0c74"></script>
+  <script defer src="tageslicht.js?v=0a296449"></script>
+  <script defer src="firmament.js?v=b05f1636"></script>
+  <script defer src="lib/sterne.js?v=fa4c06c5"></script>
+  <script defer src="sternbilder.js?v=2b645486"></script>
+  <script defer src="sternenhimmel.js?v=ceba70ef"></script>
+  <script defer src="figuren.js?v=5cf049eb"></script>
+  <script defer src="tierkreis.js?v=44f93ac9"></script>
+  <script defer src="sternenrad.js?v=36990c88"></script>
+  <script defer src="lib/orte.js?v=c3650604"></script>
+  <script defer src="eingabe.js?v=468babab"></script>
+  <script defer src="reise.js?v=ded94f3a"></script>
+  <script defer src="dreiklang.js?v=2f21a694"></script>
+  <script defer src="orakel.js?v=61b01623"></script>
 </head>
 <body>
   <svg id="landschaft" class="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -39,12 +43,13 @@
       </linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#bokashi)"/>
-    <g id="nacht"><rect width="1600" height="900" fill="url(#nachthimmel)"/><g id="firmament"></g></g>
+    <g id="nacht"><rect width="1600" height="900" fill="url(#nachthimmel)"/></g>
     <g id="gestirne">
       <g id="ls-sonne"><circle r="62" fill="var(--karashi)"/><circle r="62" class="kontur" fill="none"/></g>
       <g id="ls-mond"><circle r="44" fill="var(--washi)"/><circle cx="-12" cy="-10" r="9" fill="var(--kiri-tief)"/><circle cx="14" cy="8" r="13" fill="var(--kiri-tief)"/><circle r="44" class="kontur" fill="none"/></g>
     </g>
   </svg>
+  <canvas id="sterne" class="landschaft" aria-hidden="true"></canvas>
   <div id="funkeln" aria-hidden="true"></div>
   <div id="weite" aria-hidden="true"><div id="bahnen"></div></div>
   <svg id="berge" class="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -194,6 +199,8 @@
       </article>
     </section>
 
+    <div id="himmelszeile"><span id="himmelstext"></span> <button type="button" id="himmel-auf" class="text-link" aria-pressed="false"></button></div>
+
     <section id="horoskop" hidden aria-labelledby="result-title">
       <button type="button" id="reise-weiter">Überspringen</button>
       <div class="toolbar">
@@ -256,7 +263,8 @@
         <h3>Datenschutz und Quellen</h3>
         <p>Deine Geburtsangaben werden nur im Browser verarbeitet. Die Seite merkt sich ausschließlich Sprache und Design. Sie liegt bei GitHub Pages. Beim Aufruf verarbeitet GitHub technische Daten wie deine IP-Adresse. Für ältere Geburtsdaten können historische Ortszeiten je nach Browser ungenau sein.</p>
         <p class="sources">Berechnungen mit <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> 2.1.19. Definitionen für <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer">Sonnenzeiten und Dämmerung</a> nach dem U.S. Naval Observatory.
-        Ortsauswahl und Zeitzonen aus <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (gefiltert und um Suchnamen ergänzt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
+        Ortsauswahl und Zeitzonen aus <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (gefiltert und um Suchnamen ergänzt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+        Sterne am Himmel aus dem Katalog XHIP (Anderson und Francis, 2012) über <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener noreferrer">d3-celestial</a> (© 2015 Olaf Frohn, <a href="lib/sterne.js?v=fa4c06c5" target="_blank">BSD-Lizenz</a>).</p>
       </div>
     </div>
   </dialog>
