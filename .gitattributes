@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpg binary
+
+# Fremde Teile zählen nicht zur Sprachstatistik
+lib/** linguist-vendored
