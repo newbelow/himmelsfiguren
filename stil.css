@@ -71,8 +71,8 @@ body {
 /* Unten auf der Seite steht, welcher Himmel gerade zu sehen ist. */
 #himmelszeile { position: absolute; inset: auto 0 12px; padding: 0 16px; text-align: center; color: var(--washi); font: italic 400 15px/1.5 var(--serif); text-shadow: 0 0 4px var(--berg-vorn), 0 0 8px var(--berg-vorn); text-wrap: balance }
 #himmel-auf { display: inline-block; margin-left: 10px; font: 600 15px/1.5 var(--sans); color: var(--karashi) }
-.himmelblick :is(#orakel, #weite) { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s }
-#orakel, #weite { transition: opacity .5s }
+.himmelblick :is(#start, #weite) { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s }
+#start, #weite { transition: opacity .5s }
 body.result #himmelszeile { display: none }
 @keyframes schnuppe { 0% { opacity: 0; transform: rotate(24deg) translateX(0) } .8% { opacity: .95 } 4% { opacity: 0; transform: rotate(24deg) translateX(46vw) } 100% { opacity: 0; transform: rotate(24deg) translateX(46vw) } }
 body.result:not(.reise) .landschaft, body.result :is(#weite, #funkeln), body:not(.reise) :is(#gestirne, #reise-weiter) { display: none }
@@ -816,4 +816,8 @@ th { font-weight: 500; color: var(--akzent) }
   h2, h3, summary { break-after: avoid }
   #reading .lead, #reading .reflection { font-size: 13pt }
   td, th { padding: 4px }
+}
+
+@media (max-width: 340px) {
+  .brand { font-size: 16px }
 }

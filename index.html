@@ -7,28 +7,28 @@
   <meta name="theme-color" content="#1d2c34">
   <meta name="description" content="Berechne dein Geburtshoroskop mit Sonne, Mond, Aszendent und einer persönlichen Sternenkarte. Alle Berechnungen laufen lokal.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
-  <title>Geburtshimmel · Dein persönliches Horoskop</title>
+  <title>Himmelsfiguren · Dein persönliches Horoskop</title>
   <link rel="icon" href="assets/signet.svg">
-  <link rel="stylesheet" href="stil.css?v=f6ce5c26">
+  <link rel="stylesheet" href="stil.css?v=348b0359">
   <script defer src="lib/astronomy.js?v=c5e4e5d5"></script>
   <script defer src="himmel.js?v=25437511"></script>
-  <script defer src="sprache.js?v=1d8da81c"></script>
+  <script defer src="sprache.js?v=c1c2e7c5"></script>
   <script defer src="russisch.js?v=4527235c"></script>
   <script defer src="deutung.js?v=9c59b753"></script>
   <script defer src="jahr.js?v=bb9e0c74"></script>
   <script defer src="tageslicht.js?v=0a296449"></script>
-  <script defer src="firmament.js?v=b05f1636"></script>
+  <script defer src="firmament.js?v=88f65143"></script>
   <script defer src="lib/sterne.js?v=fa4c06c5"></script>
   <script defer src="sternbilder.js?v=2b645486"></script>
-  <script defer src="sternenhimmel.js?v=ceba70ef"></script>
+  <script defer src="sternenhimmel.js?v=16081895"></script>
   <script defer src="figuren.js?v=5cf049eb"></script>
   <script defer src="tierkreis.js?v=44f93ac9"></script>
-  <script defer src="sternenrad.js?v=36990c88"></script>
+  <script defer src="sternenrad.js?v=ab4990a2"></script>
   <script defer src="lib/orte.js?v=c3650604"></script>
   <script defer src="eingabe.js?v=468babab"></script>
   <script defer src="reise.js?v=ded94f3a"></script>
   <script defer src="dreiklang.js?v=2f21a694"></script>
-  <script defer src="orakel.js?v=61b01623"></script>
+  <script defer src="seite.js?v=ab1512f4"></script>
 </head>
 <body>
   <svg id="landschaft" class="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -70,11 +70,11 @@
   </svg>
   <header>
     <div class="topbar">
-      <a class="brand" href="#orakel" aria-label="Geburtshimmel – zum Orakel"><img src="assets/signet.svg" alt=""><span id="brand-name">Geburtshimmel</span></a>
+      <a class="brand" href="#start" aria-label="Himmelsfiguren – zur Startseite"><img src="assets/signet.svg" alt=""><span id="brand-name">Himmelsfiguren</span></a>
       <nav aria-label="Hauptnavigation">
-        <a href="#orakel" id="home-link" aria-current="page">Orakel</a>
+        <a href="#start" id="home-link" aria-current="page">Horoskop</a>
         <button id="signs-link">Sternzeichen</button>
-        <button id="about-link">Über das Orakel</button>
+        <button id="about-link">Über diese Seite</button>
       </nav>
       <div class="preferences">
         <button id="theme" class="icon-button" aria-label="Helles Design" title="Helles Design">
@@ -93,7 +93,7 @@
   </header>
 
   <main>
-    <section id="orakel" class="hero" aria-labelledby="heading">
+    <section id="start" class="hero" aria-labelledby="heading">
       <div class="intro">
         <h1 id="heading">Dein persönliches<br>Horoskop</h1>
         <p class="subtitle">Entdecke deine persönliche Sternenkarte und dein Jahreshoroskop für 2027.</p>
@@ -187,7 +187,7 @@
           <button type="submit" class="primary"><svg><use href="#spark"/></svg>Horoskop erstellen</button>
           <p class="privacy"><svg><use href="#lock"/></svg>Deine Angaben bleiben auf deinem Gerät.</p>
         </form>
-        <noscript>Bitte aktiviere JavaScript in deinem Browser, um das Orakel zu nutzen.</noscript>
+        <noscript>Bitte aktiviere JavaScript in deinem Browser, um dein Horoskop zu berechnen.</noscript>
       </div>
       <div class="wheel" id="art" role="group" aria-label="Die zwölf Sternzeichen erkunden"></div>
       <article id="sternblatt" aria-labelledby="stern-name" hidden>
@@ -237,27 +237,27 @@
   <dialog id="modal" aria-labelledby="modal-heading">
     <div class="dialog-body">
       <button id="close" class="icon-button" aria-label="Schließen" autofocus><svg><use href="#cross"/></svg></button>
-      <div class="eyebrow">Geburtshimmel</div>
+      <div class="eyebrow">Himmelsfiguren</div>
       <h2 id="modal-heading"></h2>
       <div id="glossary" hidden>
         <div id="all-signs" aria-label="Sternzeichen auswählen"></div>
         <div id="sign-story" aria-live="polite"></div>
       </div>
       <div id="explanation" hidden>
-        <p>Wähle deinen Geburtsort aus der Liste und trage dein Geburtsdatum ein. Kennst du die Uhrzeit, gib sie so ein, wie sie damals vor Ort auf der Uhr stand. Geburtshimmel berücksichtigt die Zeitzone und die damalige Sommerzeit.</p>
+        <p>Wähle deinen Geburtsort aus der Liste und trage dein Geburtsdatum ein. Kennst du die Uhrzeit, gib sie so ein, wie sie damals vor Ort auf der Uhr stand. Die Seite berücksichtigt die Zeitzone und die damalige Sommerzeit.</p>
         <button class="text-link" id="try">Mit einem Beispiel ausprobieren <span aria-hidden="true">→</span></button>
         <h3>Was wird berechnet?</h3>
-        <p>Geburtshimmel bestimmt, wo Sonne, Mond, die sieben anderen Planeten und der Zwergplanet Pluto von der Erde aus am Himmel standen. Der westliche, tropische Tierkreis teilt die scheinbare Sonnenbahn ab dem Frühlingspunkt in zwölf gleich große Zeichen.</p>
+        <p>Die Seite berechnet, wo Sonne, Mond, die sieben anderen Planeten und der Zwergplanet Pluto von der Erde aus am Himmel standen. Der westliche, tropische Tierkreis teilt die scheinbare Sonnenbahn ab dem Frühlingspunkt in zwölf gleich große Zeichen.</p>
         <p>Der <strong>Aszendent</strong> ist der Punkt auf dieser Bahn, der am östlichen Horizont aufgeht. Sein Zeichen bildet das erste von zwölf <strong>Häusern</strong>. Jedes Haus entspricht hier einem ganzen Zeichen und steht für einen Lebensbereich.</p>
-        <p><strong>Aspekte</strong> sind bestimmte Winkel zwischen zwei Gestirnen. Das Orakel berücksichtigt 0°, 60°, 90°, 120° und 180°. Es erlaubt bis zu 6° Abweichung, bei 60° bis zu 4° und bei Sonne oder Mond jeweils 2° mehr.</p>
+        <p><strong>Aspekte</strong> sind bestimmte Winkel zwischen zwei Gestirnen. Berücksichtigt werden 0°, 60°, 90°, 120° und 180°. Erlaubt sind bis zu 6° Abweichung, bei 60° bis zu 4° und bei Sonne oder Mond jeweils 2° mehr.</p>
         <h3>„Es war schon dunkel“</h3>
-        <p>Eine solche Erinnerung hilft, den Zeitraum einzugrenzen. Nach Sonnenuntergang bleibt es noch eine Weile hell. Als Anhaltspunkt zeigt Geburtshimmel die <strong>bürgerliche Dämmerung</strong>. Sie endet abends und beginnt morgens, wenn die Sonne sechs Grad unter dem Horizont steht. Auch danach kann am Abend noch Restlicht zu sehen sein.</p>
+        <p>Eine solche Erinnerung hilft, den Zeitraum einzugrenzen. Nach Sonnenuntergang bleibt es noch eine Weile hell. Als Anhaltspunkt zeigt die Seite die <strong>bürgerliche Dämmerung</strong>. Sie endet abends und beginnt morgens, wenn die Sonne sechs Grad unter dem Horizont steht. Auch danach kann am Abend noch Restlicht zu sehen sein.</p>
         <p>Alle Sonnenzeiten gelten für die damalige Ortszeit und einen freien Horizont. Berge, Gebäude und Wolken beeinflussen, wie hell es tatsächlich wirkte. In hohen Breiten kann die Sonne den ganzen Tag über oder unter dem Horizont bleiben.</p>
         <h3>Was ändert die Uhrzeit?</h3>
         <p>Bleibt das Zeitfeld leer, zeigt die Karte den Himmel um 12 Uhr als Vergleich. Wechselt ein Gestirn im Laufe des Tages das Zeichen, findest du beide Möglichkeiten in der Übersicht. Aszendent und Häuser bleiben offen.</p>
-        <p>Mit „Uhrzeit geschätzt“ kannst du verschiedene Zeiten ausprobieren. Kennst du einen Zeitraum, gib die früheste und die späteste mögliche Ortszeit ein. Geburtshimmel zeigt dir, wann der Aszendent wechselt. Für die Sternenkarte dient die Mitte des Zeitraums als Orientierung.</p>
+        <p>Mit „Uhrzeit geschätzt“ kannst du verschiedene Zeiten ausprobieren. Kennst du einen Zeitraum, gib die früheste und die späteste mögliche Ortszeit ein. Die Seite zeigt dir, wann der Aszendent wechselt. Für die Sternenkarte dient die Mitte des Zeitraums als Orientierung.</p>
         <h3>Dein Jahreshoroskop 2027</h3>
-        <p>Ein Transit ist ein Winkel, den ein wanderndes Gestirn zu einer Position in deiner Geburtskarte bildet. Geburtshimmel wählt für jeden Monat eine solche Begegnung aus. Die Daten gelten für die Zeitzone deines Geburtsorts. Bei einer unsicheren Uhrzeit können sich auch die Tage verschieben.</p>
+        <p>Ein Transit ist ein Winkel, den ein wanderndes Gestirn zu einer Position in deiner Geburtskarte bildet. Die Seite wählt für jeden Monat eine solche Begegnung aus. Die Daten gelten für die Zeitzone deines Geburtsorts. Bei einer unsicheren Uhrzeit können sich auch die Tage verschieben.</p>
         <h3>Wie lese ich die Deutung?</h3>
         <p>Die Positionen sind astronomisch berechnet. Die Deutungen folgen astrologischen Traditionen und dienen zur Selbstreflexion. Für Vorhersagen oder Persönlichkeitsbestimmungen ist Astrologie wissenschaftlich nicht belegt.</p>
         <h3>Datenschutz und Quellen</h3>

@@ -334,7 +334,7 @@ function updateDaylight() {
     overnight = until < from && until > 0;
     byId("range-help").textContent = until < from || until === 86400000
       ? tr("Das Zeitfenster endet am Folgetag. Das Geburtsdatum ist der erste Tag.", "Интервал заканчивается на следующий день. Укажи дату начала интервала.")
-      : tr("Das Orakel zeigt dir alle möglichen Aszendenten und ihre Wechselzeiten.", "Оракул покажет возможные асценденты и время смены знака.");
+      : tr("Du siehst dann alle möglichen Aszendenten und ihre Wechselzeiten.", "Ты увидишь все возможные асценденты и время смены знака.");
   }
   const empty = range || !timeField.value.trim();
   byId("estimate-label").hidden = empty;
@@ -465,7 +465,7 @@ function showResult(data, refocus = true) {
   Dreiklang.zeichne(trio);
   byId("reading").innerHTML = Reading.interpret(data, synthesis);
   Wheel.drawChart(data);
-  byId("orakel").hidden = true;
+  byId("start").hidden = true;
   byId("horoskop").hidden = false;
   document.body.classList.add("result");
   selectReport(!refocus && !byId("year-report").hidden);
@@ -512,7 +512,7 @@ function home(reset = false) {
     manualMode(false);
   }
   byId("horoskop").hidden = true;
-  byId("orakel").hidden = false;
+  byId("start").hidden = false;
   document.body.classList.remove("result");
   byId("reading").replaceChildren();
   Dreiklang.leere();
@@ -542,7 +542,7 @@ function toggleMenu(open) {
   byId("menu-link").setAttribute("aria-label", open ? tr("Menü schließen","Закрыть меню") : tr("Menü öffnen","Открыть меню"));
 }
 byId("menu-link").addEventListener("click", () => toggleMenu(!menu.classList.contains("open")));
-for (const link of document.querySelectorAll('a[href="#orakel"]')) {
+for (const link of document.querySelectorAll('a[href="#start"]')) {
   link.addEventListener("click", event => {
     event.preventDefault();
     toggleMenu(false);
@@ -552,7 +552,7 @@ for (const link of document.querySelectorAll('a[href="#orakel"]')) {
 function openModal(sign = null) {
   toggleMenu(false);
   const glossary = sign !== null;
-  byId("modal-heading").textContent = glossary ? tr("Die zwölf Sternzeichen","Двенадцать знаков зодиака") : tr("Über das Orakel","Об оракуле");
+  byId("modal-heading").textContent = glossary ? tr("Die zwölf Sternzeichen","Двенадцать знаков зодиака") : tr("Über diese Seite","О сайте");
   byId("glossary").hidden = !glossary;
   byId("explanation").hidden = glossary;
   if (glossary) {
@@ -629,7 +629,7 @@ function changeLanguage(next) {
 
 function rememberPreferences() {
   try {
-    localStorage.setItem("geburtshimmel.display", JSON.stringify({language, theme: document.documentElement.dataset.theme}));
+    localStorage.setItem("himmelsfiguren.display", JSON.stringify({language, theme: document.documentElement.dataset.theme}));
   } catch {
     // Display settings still work when the browser blocks storage for local files.
   }
@@ -649,7 +649,7 @@ for (const button of document.querySelectorAll(".languages button")) {
 Wheel.init();
 let preferences;
 try {
-  preferences = JSON.parse(localStorage.getItem("geburtshimmel.display"));
+  preferences = JSON.parse(localStorage.getItem("himmelsfiguren.display"));
 } catch {
   preferences = null;
 }

@@ -157,7 +157,7 @@ const Sternenhimmel = (() => {
     const amMond = frei ? null : ort(himmel.mond);
     const mondort = amMond?.[2] > 0 ? amMond : null;
     const kopf = hindernisse("header .brand, header nav > *, .preferences");
-    const sperre = frei ? hindernisse("#horoskop .wheel, #reise-weiter") : hindernisse((document.body.classList.contains("himmelblick") ? "" : "#orakel > div:first-child, #art, #sternblatt, ") + "header .brand, header nav > *, .preferences");
+    const sperre = frei ? hindernisse("#horoskop .wheel, #reise-weiter") : hindernisse((document.body.classList.contains("himmelblick") ? "" : "#start > div:first-child, #art, #sternblatt, ") + "header .brand, header nav > *, .preferences");
     const rand = breite / 2 / s + 12;
     const sichtbar = p => p && p[2] > 0 && Math.abs(p[0] - 800) < rand && p[1] > -20
       && !(mondort && Math.hypot(p[0] - mondort[0], p[1] - mondort[1]) < MONDRADIUS + 4 && p !== mondort)
@@ -393,7 +393,7 @@ const Sternenhimmel = (() => {
   knopf.addEventListener("click", () => schaue(!document.body.classList.contains("himmelblick")));
   addEventListener("keydown", event => { if (event.key === "Escape" && document.body.classList.contains("himmelblick")) schaue(false); });
   new ResizeObserver(erneuere).observe(leinwand);
-  new ResizeObserver(erneuere).observe(element("orakel"));
+  new ResizeObserver(erneuere).observe(element("start"));
   addEventListener("scroll", erneuere, { passive: true });
   new MutationObserver(erneuere).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "lang"] });
   vermesse();

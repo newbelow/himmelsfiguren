@@ -73,7 +73,7 @@ const Firmament = (() => {
   }
   const waechter = new ResizeObserver(richte);
   waechter.observe(element("art"));
-  waechter.observe(element("orakel"));
+  waechter.observe(element("start"));
   addEventListener("scroll", richte, { passive: true });
 
   return { orte };

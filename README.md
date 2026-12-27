@@ -1,8 +1,8 @@
-# Geburtshimmel
+# Himmelsfiguren
 
 Ein Geburts- und Jahreshoroskop als Webseite, gestaltet wie ein farbiger Holzschnitt. Hinter dem Horoskop steht der echte Sternenhimmel des eingegebenen Tages.
 
-**Ansehen: https://newbelow.github.io/astralis/** (Deutsch und Russisch)
+**Ansehen: https://newbelow.github.io/himmelsfiguren/** (Deutsch und Russisch)
 
 ![Der Sternenhimmel über Deutschland mit Sternbildern, Milchstraße, Mond und Planeten](bilder/himmel.jpg)
 
@@ -34,8 +34,8 @@ Die Positionen am Himmel sind astronomisch berechnet. Die Deutungen folgen astro
 Die Seite besteht aus HTML, CSS und JavaScript ohne Framework. Es muss nichts installiert oder gebaut werden, ein einfacher Webserver genügt:
 
 ```
-git clone https://github.com/newbelow/astralis.git
-cd astralis
+git clone https://github.com/newbelow/himmelsfiguren.git
+cd himmelsfiguren
 python -m http.server 8000
 ```
 
@@ -46,7 +46,7 @@ Danach http://localhost:8000 im Browser öffnen.
 | Datei | Aufgabe |
 |---|---|
 | `index.html`, `stil.css` | Seite und Gestaltung |
-| `orakel.js`, `eingabe.js` | Formular, Ablauf, Lesen von Datum und Uhrzeit |
+| `seite.js`, `eingabe.js` | Formular, Ablauf, Lesen von Datum und Uhrzeit |
 | `himmel.js`, `tageslicht.js` | Berechnung von Horoskop und Sonnenzeiten |
 | `deutung.js`, `jahr.js` | Deutungstexte und Jahreshoroskop |
 | `sprache.js`, `russisch.js` | Umschaltung der Sprache, russische Texte |

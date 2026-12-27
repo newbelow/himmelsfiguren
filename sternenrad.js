@@ -130,7 +130,7 @@ const Wheel = (() => {
   }
 
   function zeige(index) {
-    const hero = document.getElementById("orakel");
+    const hero = document.getElementById("start");
     const blatt = document.getElementById("sternblatt");
     uhr.forEach(clearTimeout);
     uhr = [];
@@ -170,7 +170,7 @@ const Wheel = (() => {
     uhr = [];
     aktiv = null;
     art.classList.remove("offen", "spielt");
-    document.getElementById("orakel").classList.remove("zeichen");
+    document.getElementById("start").classList.remove("zeichen");
     document.getElementById("sternblatt").hidden = true;
     [...ring.children].forEach(g => g.classList.remove("gewaehlt"));
   }
