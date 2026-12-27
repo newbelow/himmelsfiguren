@@ -38,17 +38,9 @@
   const auftritt = (x, y, inhalt, { t = 2.4, ax = 0, ay = 3, d = 5 } = {}) =>
     `<g class="auftritt" style="--x:${x}px;--y:${y}px;--ax:${ax}px;--ay:${ay}px;--t:${t}s;--d:${d}s">${inhalt}</g>`;
 
-  // Sternbild aus Rektaszension (Stunden) und Deklination (Grad); Osten liegt links wie am Himmel.
-  // Der Hauptstern sitzt auf anker, drehung in Grad im Uhrzeigersinn: So steht das Bild, wenn es auf- oder untergeht.
+  // Sternbild aus echten Sternkoordinaten, siehe Firmament.orte
   function sternbild(anker, haupt, daten, linien, massstab, drehung = 0) {
-    const [ra0, de0] = daten[haupt];
-    const [c, s] = [Math.cos(drehung * grad), Math.sin(drehung * grad)];
-    const ort = {};
-    for (const [name, [ra, de]] of Object.entries(daten)) {
-      const x = -(ra - ra0) * 15 * Math.cos((de + de0) / 2 * grad) * massstab;
-      const y = -(de - de0) * massstab;
-      ort[name] = [rund(anker[0] + x * c - y * s), rund(anker[1] + x * s + y * c)];
-    }
+    const ort = Firmament.orte(anker, haupt, daten, massstab, drehung);
     const strecken = linien.flatMap(zug => zug.split(" ").slice(1).map((name, i) => [zug.split(" ")[i], name]));
     const takt = Math.min(1, 9 / strecken.length);
     const svg = `<g class="sternbild">${strecken.map(([a, b], i) => `<path class="sternlinie" pathLength="1" style="--i:${rund(i * takt)}" d="M${ort[a]}L${ort[b]}"/>`).join("")}${
@@ -529,8 +521,8 @@
       "Лев поднимает голову, его грива пылает, как солнце. На груди сияет Регул, самая яркая звезда созвездия. Её имя на латыни означает «маленький царь».") },
     6: { zeichne: waage, bild: () => tr("Ein Kranich hält die Waage im Schnabel, bis Sonne und Mond gleich schwer sind. Wenn die Sonne in die Waage tritt, sind Tag und Nacht fast gleich lang. An den Enden des Balkens stehen die beiden hellsten Sterne des Sternbilds.",
       "Журавль держит весы в клюве, пока Солнце и Луна не уравновесятся. Когда Солнце входит в знак Весов, день и ночь почти равны. На концах коромысла горят две самые яркие звезды созвездия.") },
-    7: { zeichne: skorpion, bild: () => tr("Der Skorpion hebt den Stachel, sein Körper folgt genau den Sternen. In der Brust leuchtet Antares. Der griechische Name bedeutet „Gegner des Ares“, denn der Stern ist so rötlich wie der Mars.",
-      "Скорпион поднимает жало, его тело точно повторяет узор звёзд. В груди горит Антарес. Греческое имя означает «соперник Ареса»: звезда такая же красноватая, как Марс.") },
+    7: { zeichne: skorpion, bild: () => tr("Der Skorpion hebt den Stachel, sein Körper folgt den Sternen. In der Brust leuchtet Antares. Der griechische Name bedeutet „Gegner des Ares“, denn der Stern ist so rötlich wie der Mars.",
+      "Скорпион поднимает жало, его тело повторяет узор звёзд. В груди горит Антарес. Греческое имя означает «соперник Ареса»: звезда такая же красноватая, как Марс.") },
     8: { zeichne: schuetze, bild: () => tr("Der Schütze spannt den Bogen und lässt den Pfeil fliegen. Die Pfeilspitze zeigt ungefähr zur Mitte der Milchstraße. Am unteren Ende des Bogens leuchtet Kaus Australis, der hellste Stern des Sternbilds.",
       "Стрелец натягивает лук и выпускает стрелу. Её наконечник указывает примерно на центр Млечного Пути. На нижнем конце лука сияет Каус Аустралис, самая яркая звезда созвездия.") },
     9: { zeichne: steinbock, bild: () => tr("Der Steinbock ist halb Ziege, halb Fisch und springt aus den Wellen. An der Schwanzflosse sitzt Deneb Algedi, der hellste Stern des Sternbilds. Der arabische Name bedeutet „Schwanz des Böckchens“.",

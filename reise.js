@@ -12,21 +12,11 @@ const Reise = (() => {
   let danach = null;
   let rad;
 
-  function sterne() {
-    const feld = element("nachtsterne");
-    if (feld.childElementCount) return;
-    let saat = 5417;
-    const zufall = () => (saat = saat * 16807 % 2147483647) / 2147483647;
-    feld.innerHTML = Array.from({ length: 120 }, () =>
-      `<circle cx="${(zufall() * 1600).toFixed(0)}" cy="${(zufall() * 620).toFixed(0)}" r="${(1.2 + zufall() ** 3 * 3).toFixed(1)}"/>`).join("");
-  }
-
   function start(data, fertig) {
     stop();
     if (ruhig.matches || document.hidden) return fertig();
     laeuft = true;
     danach = fertig;
-    sterne();
     document.body.classList.add("reise");
     rad = element("chart").parentElement;
     rad.classList.add("baut");
@@ -44,7 +34,7 @@ const Reise = (() => {
     const kopf = document.querySelector("header").offsetHeight;
     const klein = Math.min(1, .45 + breite / 1600);
     const bahnX = Math.min(Math.max(groesse / 2 + 80, Math.min(breite * .4, groesse * .95)), breite / 2 - 66 * klein * massstab) / massstab;
-    const bodenY = 665; // Hügelkante: Was unter dem Horizont steht, verschwindet dahinter.
+    const bodenY = 700; // Hügelkante: Was unter dem Horizont steht, verschwindet dahinter.
     const bahnY = bodenY - (900 - (hoehe - kopf - 10) / massstab) - 62;
     const ort = winkel => [800 + Math.cos(winkel * Math.PI / 180) * bahnX, bodenY + Math.sin(winkel * Math.PI / 180) * bahnY];
 
@@ -102,6 +92,7 @@ const Reise = (() => {
     document.body.classList.remove("reise", "landet");
     rad.classList.remove("baut", "angekommen", "offen", "aufgang", "linien");
     rad.style.transform = rad.style.transition = "";
+    element("nacht").style.opacity = element("nacht-land").style.opacity = "";
     element("kt-ring").removeAttribute("transform");
     element("kt-tueren").setAttribute("hidden", "");
     element("kt-tueren").replaceChildren();

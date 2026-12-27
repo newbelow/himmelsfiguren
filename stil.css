@@ -7,24 +7,36 @@
   /* Tag */
   color-scheme: light;
   --text: var(--sumi); --leise: var(--sumi-usu); --akzent: var(--kohaku-tief);
-  --grund: var(--washi); --blatt: var(--washi); --feld: #fff; --linie: #2c282340; --rand: var(--sumi);
-  --knopf: var(--kohaku-tief); --knopf-text: var(--washi); --auswahl: var(--nagisa);
+  --grund: var(--washi); --blatt: var(--washi); --feld: #f5eedf; --linie: #2c282340; --rand: var(--sumi);
+  --knopf: var(--kohaku-tief); --knopf-text: var(--washi); --zier: var(--karashi); --auswahl: var(--nagisa);
   --kopf: var(--washi); --kopf-aktiv: var(--karashi);
   --h1: var(--umi-tief); --h2: var(--umi); --h3: var(--kiri-tief); --h4: var(--nagisa);
-  --berg-fern: var(--umi); --berg-nah: var(--matsu); --wasser: var(--umi-tief); --welle: var(--umi);
+  --n1: #1d2c34; --n2: #27404a; --n3: var(--umi-tief); --n4: var(--umi); --n5: #c9bb95; --n6: #d8a866; --schein: var(--umi);
+  --rahmenbild: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22><path d=%22M18 2H102A16 16 0 0 0 118 18V102A16 16 0 0 0 102 118H18A16 16 0 0 0 2 102V18A16 16 0 0 0 18 2Z%22 fill=%22%23eef2f0%22 stroke=%22%232c2823%22 stroke-width=%224%22/><g transform=%22rotate(0 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%2333525e%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%2333525e%22/></g><g transform=%22rotate(90 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%2333525e%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%2333525e%22/></g><g transform=%22rotate(180 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%2333525e%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%2333525e%22/></g><g transform=%22rotate(270 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%2333525e%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%2333525e%22/></g></svg>");
+  --leiste: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22><g transform=%22rotate(0 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/></g><g transform=%22rotate(90 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/></g><g transform=%22rotate(180 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/></g><g transform=%22rotate(270 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%232c2823%22 stroke-width=%221.3%22/></g></svg>");
+  --siegel: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2247%22 fill=%22%23eef2f0%22 stroke=%22%232c2823%22 stroke-width=%225%22/><g fill=%22%23d0af4c%22><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(0 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(30 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(60 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(90 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(120 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(150 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(180 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(210 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(240 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(270 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(300 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(330 50 50)%22/></g><circle cx=%2250%22 cy=%2250%22 r=%2229%22 fill=%22%2333525e%22 stroke=%22%232c2823%22 stroke-width=%224%22/><path d=%22M56 31A19.5 19.5 0 1 0 69 57A16 16 0 0 1 56 31Z%22 fill=%22%23d0af4c%22/><path d=%22M62 37Q63 43 69 44Q63 45 62 51Q61 45 55 44Q61 43 62 37Z%22 fill=%22%23eef2f0%22/></svg>");
+  --phasen: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 164 20%22><path d=%22M14 5A5 5 0 0 1 14 15A6.25 6.25 0 0 0 14 5Z%22 fill=%22%23d0af4c%22/><path d=%22M46 4A6 6 0 0 1 46 16Z%22 fill=%22%23d0af4c%22/><circle cx=%2282%22 cy=%2210%22 r=%228%22 fill=%22%23d0af4c%22/><path d=%22M118 4A6 6 0 0 0 118 16Z%22 fill=%22%23d0af4c%22/><path d=%22M150 5A5 5 0 0 0 150 15A6.25 6.25 0 0 1 150 5Z%22 fill=%22%23d0af4c%22/><circle cx=%2214%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.4%22/><circle cx=%2246%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.4%22/><circle cx=%2282%22 cy=%2210%22 r=%228%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.4%22/><circle cx=%22118%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.4%22/><circle cx=%22150%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%232c2823%22 stroke-width=%221.4%22/><path d=%22M24 10H36M57 10H70M94 10H107M128 10H140%22 stroke=%22%232c2823%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-dasharray=%22.1 4%22/></svg>");
+  --berg-dunst: #7b9493; --berg-fern: #456571; --berg-mitte: #2c444d; --berg-nah: #22322f; --berg-vorn: #1b1f1d; --schnee: var(--washi);
 
   --serif: Vollkorn, "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Alegreya Sans", Candara, Optima, sans-serif;
   --header: clamp(74px, 9.6svh, 96px);
   --page: min(88%, 1320px);
+  --rahmen: 40px;
+  --siegelmass: 70px;
 }
 :root[data-theme=dark] {
   color-scheme: dark;
   --text: var(--washi); --leise: var(--kiri-tief); --akzent: var(--karashi);
   --grund: var(--sumi); --blatt: #2c2823; --feld: #3a352f; --linie: #eef2f03d; --rand: var(--nagisa);
-  --knopf: var(--karashi); --knopf-text: var(--sumi); --auswahl: var(--umi-tief);
+  --knopf: var(--karashi); --knopf-text: var(--sumi); --zier: var(--kohaku-tief); --auswahl: var(--umi-tief);
   --h1: var(--sumi); --h2: var(--umi-tief); --h3: var(--umi-tief); --h4: var(--umi);
-  --berg-fern: #2a434d; --berg-nah: #2b372a; --wasser: #22363e; --welle: var(--umi-tief);
+  --n1: #191715; --n2: #1d2326; --n3: #22333b; --n4: var(--umi-tief); --n5: #5d6a63; --n6: #8a7448; --schein: var(--umi-tief);
+  --rahmenbild: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22><path d=%22M18 2H102A16 16 0 0 0 118 18V102A16 16 0 0 0 102 118H18A16 16 0 0 0 2 102V18A16 16 0 0 0 18 2Z%22 fill=%22%232c2823%22 stroke=%22%23e7dcc6%22 stroke-width=%224%22/><g transform=%22rotate(0 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%235f8794%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%235f8794%22/></g><g transform=%22rotate(90 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%235f8794%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%235f8794%22/></g><g transform=%22rotate(180 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%235f8794%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%235f8794%22/></g><g transform=%22rotate(270 60 60)%22><path d=%22M7 23.4A22 22 0 0 0 23.4 7H40V14H29.5A30 30 0 0 1 14 29.5V40H7Z%22 fill=%22%235f8794%22/><path d=%22M80 7H23.4A22 22 0 0 1 7 23.4M80 14H29.5A30 30 0 0 1 14 29.5M39.2 7V14M7 39.2H14%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/><path d=%22M6.5 0Q7.2 5.8 13 6.5Q7.2 7.2 6.5 13Q5.8 7.2 0 6.5Q5.8 5.8 6.5 0Z%22 fill=%22%23d0af4c%22/><circle cx=%2227.5%22 cy=%2227.5%22 r=%221.9%22 fill=%22%235f8794%22/></g></svg>");
+  --leiste: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22><g transform=%22rotate(0 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/></g><g transform=%22rotate(90 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/></g><g transform=%22rotate(180 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/></g><g transform=%22rotate(270 60 60)%22><path d=%22M50 7.6H70V13.4H50Z%22 fill=%22%23d0af4c%22/><path d=%22M50 7V14M70 7V14%22 stroke=%22%23e7dcc6%22 stroke-width=%221.3%22/></g></svg>");
+  --siegel: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2247%22 fill=%22%232c2823%22 stroke=%22%23e7dcc6%22 stroke-width=%225%22/><g fill=%22%23d0af4c%22><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(0 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(30 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(60 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(90 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(120 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(150 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(180 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(210 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(240 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(270 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(300 50 50)%22/><path d=%22M50 9L54 19H46Z%22 transform=%22rotate(330 50 50)%22/></g><circle cx=%2250%22 cy=%2250%22 r=%2229%22 fill=%22%2333525e%22 stroke=%22%23e7dcc6%22 stroke-width=%224%22/><path d=%22M56 31A19.5 19.5 0 1 0 69 57A16 16 0 0 1 56 31Z%22 fill=%22%23d0af4c%22/><path d=%22M62 37Q63 43 69 44Q63 45 62 51Q61 45 55 44Q61 43 62 37Z%22 fill=%22%23eef2f0%22/></svg>");
+  --phasen: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 164 20%22><path d=%22M14 5A5 5 0 0 1 14 15A6.25 6.25 0 0 0 14 5Z%22 fill=%22%23d0af4c%22/><path d=%22M46 4A6 6 0 0 1 46 16Z%22 fill=%22%23d0af4c%22/><circle cx=%2282%22 cy=%2210%22 r=%228%22 fill=%22%23d0af4c%22/><path d=%22M118 4A6 6 0 0 0 118 16Z%22 fill=%22%23d0af4c%22/><path d=%22M150 5A5 5 0 0 0 150 15A6.25 6.25 0 0 1 150 5Z%22 fill=%22%23d0af4c%22/><circle cx=%2214%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.4%22/><circle cx=%2246%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.4%22/><circle cx=%2282%22 cy=%2210%22 r=%228%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.4%22/><circle cx=%22118%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.4%22/><circle cx=%22150%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23e7dcc6%22 stroke-width=%221.4%22/><path d=%22M24 10H36M57 10H70M94 10H107M128 10H140%22 stroke=%22%23e7dcc6%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-dasharray=%22.1 4%22/></svg>");
+  --berg-dunst: #3a525a; --berg-fern: #2a434d; --berg-mitte: #1f3037; --berg-nah: #1b2523; --berg-vorn: #131311; --schnee: #a9b6b6;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -38,11 +50,31 @@ body {
   font: 400 17px/1.55 var(--sans);
   overflow-x: clip;
 }
-#landschaft { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; stroke: none }
-#landschaft .kontur { stroke: var(--sumi); stroke-width: 3 }
-#landschaft .himmel1 { stop-color: var(--h1) } #landschaft .himmel2 { stop-color: var(--h2) }
-#landschaft .himmel3 { stop-color: var(--h3) } #landschaft .himmel4 { stop-color: var(--h4) }
-body.result:not(.reise) #landschaft, body:not(.reise) :is(#nacht, #nacht-land, #gestirne, #reise-weiter) { display: none }
+.landschaft { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; stroke: none }
+.landschaft .kontur { fill: none; stroke: var(--sumi); stroke-width: 3 }
+.himmel1 { stop-color: var(--h1) } .himmel2 { stop-color: var(--h2) } .himmel3 { stop-color: var(--h3) } .himmel4 { stop-color: var(--h4) }
+.nacht1 { stop-color: var(--n1) } .nacht2 { stop-color: var(--n2) } .nacht3 { stop-color: var(--n3) }
+.nacht4 { stop-color: var(--n4) } .nacht5 { stop-color: var(--n5) } .nacht6 { stop-color: var(--n6) }
+.milch { fill: var(--kiri); opacity: .085 }
+.sterne { fill: var(--washi); stroke: var(--washi) }
+.sterne .bild-linie { fill: none; stroke-width: 1.3; opacity: .5 }
+.sterne .bild-stern { stroke: none }
+.dunst { opacity: .5 }
+#nacht-land { opacity: 0 }
+#weite { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none }
+#bahnen { position: absolute; aspect-ratio: 1; container-type: inline-size }
+#bahnen svg { display: block; width: 100%; height: 100%; overflow: visible; stroke: none }
+#bahnen .bahn { fill: none; stroke: var(--washi); stroke-width: 1.6; opacity: .34 }
+#bahnen .teilung { fill: none; stroke: var(--karashi); stroke-width: 7; stroke-dasharray: .35 1.65; opacity: .5 }
+#bahnen .teilung.fein { stroke: var(--washi); stroke-width: 5; stroke-dasharray: .25 3.75; opacity: .45 }
+.wandel { position: absolute; left: 50%; top: 50%; width: var(--g); height: var(--g); margin: calc(var(--g) / -2); transform: rotate(var(--w)) translateX(var(--r)) rotate(calc(-1 * var(--w))); animation: umlauf var(--t) linear infinite }
+@keyframes umlauf { to { transform: rotate(calc(var(--w) - 360deg)) translateX(var(--r)) rotate(calc(360deg - var(--w))) } }
+#funkeln { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none }
+#funkeln svg { position: absolute; fill: var(--washi); stroke: none; animation: glimmen 4.8s calc(var(--i) * -1.7s) ease-in-out infinite }
+@keyframes glimmen { 50% { opacity: .2; transform: scale(.65) } }
+#funkeln i { position: absolute; left: 46%; top: 3%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--washi)); opacity: 0; animation: schnuppe 19s 5s linear infinite }
+@keyframes schnuppe { 0% { opacity: 0; transform: rotate(24deg) translateX(0) } .8% { opacity: .95 } 4% { opacity: 0; transform: rotate(24deg) translateX(46vw) } 100% { opacity: 0; transform: rotate(24deg) translateX(46vw) } }
+body.result:not(.reise) .landschaft, body.result :is(#weite, #funkeln), body:not(.reise) :is(#gestirne, #reise-weiter) { display: none }
 body.result header { background: var(--umi-tief); border-bottom: 3px solid var(--sumi) }
 .icons { width: 0; height: 0; position: absolute }
 svg {
@@ -84,6 +116,7 @@ header { position: relative; z-index: 4 }
   font: 700 30px/1 var(--serif);
 }
 .brand img { width: 50px; height: 50px }
+body:not(.result) :is(.brand, nav > *, .languages) { text-shadow: 0 0 3px var(--n1), 0 0 4px var(--n1), 0 0 7px var(--n1) }
 nav { gap: clamp(30px,3.4vw,60px); font-size: 18px; font-weight: 500 }
 nav > * { position: relative; height: 42px }
 nav > :hover, nav [aria-current] { color: var(--kopf-aktiv) }
@@ -125,17 +158,40 @@ nav [aria-current]::after {
 .intro, #sternblatt {
   position: relative;
   z-index: 1;
-  padding: clamp(22px, 2.6vw, 38px);
-  background: var(--blatt);
-  border: 2px solid var(--rand);
-  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px;
-  box-shadow: 7px 8px 0 #2c282347;
+  padding: 4px clamp(0px, .5vw, 8px) 0;
+  background: var(--blatt) padding-box;
+  border: var(--rahmen) solid transparent;
+  border-image: var(--rahmenbild) 40 fill / var(--rahmen) stretch;
 }
+/* Die Gradleiste ist eine eigene Ebene: Ihre Nähte liegen in den leeren Feldern und bleiben bei jeder Kastenhöhe unsichtbar. */
+:is(.intro, #sternblatt)::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--rahmen) * -1);
+  border: var(--rahmen) solid transparent;
+  border-image: var(--leiste) 40 / var(--rahmen) round;
+  pointer-events: none;
+}
+:is(.intro, #sternblatt)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--rahmen) * -1 - var(--siegelmass) * .52);
+  width: var(--siegelmass);
+  height: var(--siegelmass);
+  margin-left: calc(var(--siegelmass) / -2);
+  z-index: 1;
+  background: var(--siegel) center / contain no-repeat;
+}
+.intro { text-align: center }
+.intro .subtitle { margin-inline: auto }
+.intro form { text-align: left }
+.intro form::before { content: ""; display: block; height: 19px; margin-bottom: 16px; background: var(--phasen) center / contain no-repeat }
 .hero { overflow-anchor: none }
 .hero.zeichen { align-items: start; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr) }
 .hero.zeichen .intro { display: none }
 .hero.zeichen #art { position: sticky; top: 14px }
-#sternblatt { grid-column: 1; grid-row: 1; animation: blatt .5s ease-out both }
+#sternblatt { grid-column: 1; grid-row: 1; margin-top: 24px; animation: blatt .5s ease-out both }
 #art { grid-column: 2; grid-row: 1 }
 @keyframes blatt { from { opacity: 0; translate: -22px 0 } }
 #stern-name { font-size: clamp(44px, 4.6vw, 68px); line-height: 1; outline: none }
@@ -148,7 +204,7 @@ nav [aria-current]::after {
 h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance }
 h1 {
   margin: 0 0 14px;
-  font-size: clamp(36px, 3.5vw, 54px);
+  font-size: clamp(34px, 3.15vw, 50px);
   line-height: 1.04;
   letter-spacing: -.012em;
 }
@@ -173,9 +229,8 @@ label, legend { display: block; font-size: 16px; font-weight: 700; line-height: 
   position: relative;
   margin-top: 6px;
   height: 50px;
-  border-radius: 3px;
   background: var(--feld);
-  border: 1.5px solid var(--rand);
+  border-bottom: 2px solid var(--rand);
   color: var(--akzent);
   transition: border-color .2s, box-shadow .2s;
 }
@@ -259,13 +314,16 @@ p + .sun-date { margin-top: 20px }
   justify-content: center;
   font: 700 21px/1.3 var(--serif);
   color: var(--knopf-text);
-  border-radius: 3px;
   background: var(--knopf);
-  box-shadow: 4px 5px 0 #2c282359;
+  box-shadow: inset 0 0 0 4px var(--knopf), inset 0 0 0 5.5px var(--zier);
+  mask: radial-gradient(circle at 0 0, #0000 9px, #000 9.5px) 0 0, radial-gradient(circle at 100% 0, #0000 9px, #000 9.5px) 100% 0, radial-gradient(circle at 0 100%, #0000 9px, #000 9.5px) 0 100%, radial-gradient(circle at 100% 100%, #0000 9px, #000 9.5px) 100% 100%;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
 }
 .primary svg { display: none }
-.primary:hover { translate: -1px -1px; box-shadow: 6px 7px 0 #2c282359 }
-.primary:active { translate: 3px 4px; box-shadow: 1px 1px 0 #2c282359 }
+.primary:hover { background: color-mix(in srgb, var(--knopf) 88%, #fff); box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5.5px var(--zier) }
+.primary:active { translate: 0 2px }
+.primary:focus-visible { outline: 3px solid var(--zier); outline-offset: -9px }
 form .primary { margin-top: 20px }
 .privacy { justify-content: center; gap: 7px; color: var(--leise); font-size: 15px; margin-top: 14px }
 .privacy svg { width: 15px; height: 15px }
@@ -398,15 +456,15 @@ form .primary { margin-top: 20px }
 .baut.linien .aspekt { animation: ziehen .45s calc(var(--i) * .05s) ease-out forwards }
 body.reise { overflow: hidden }
 /* Auch im Nachtthema beginnt die Reise mit dem Taghimmel; dunkel wird es, wenn die Sonne untergeht. */
-body.reise #landschaft {
+body.reise .landschaft {
   --h1: var(--umi-tief); --h2: var(--umi); --h3: var(--kiri-tief); --h4: var(--nagisa);
-  --berg-fern: var(--umi); --berg-nah: var(--matsu); --wasser: var(--umi-tief); --welle: var(--umi);
+  --berg-dunst: #9db3b4; --berg-fern: var(--umi); --berg-mitte: var(--umi-tief); --berg-nah: var(--matsu); --berg-vorn: var(--sumi); --schnee: var(--washi);
 }
 body.reise:not(.landet) header { opacity: 0; visibility: hidden }
 body.result.reise header { transition: opacity .8s }
 body.reise :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .end) { opacity: 0; pointer-events: none }
 body.reise .summary .wheel { z-index: 2 }
-body.landet #landschaft { opacity: 0; transition: opacity .8s }
+body.landet .landschaft { opacity: 0; transition: opacity .8s }
 body.landet :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .end) { opacity: 1; transition: opacity .6s .35s }
 body.landet #trio div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) ease-out both }
 #trio div:nth-child(2) { --i: 1 }
@@ -429,7 +487,7 @@ body.landet #trio div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) e
 body.landet #reise-weiter { opacity: 0 }
 @media (prefers-reduced-motion: reduce) {
   #ring, .tuer { transition: none }
-  #sternblatt, .halm { animation: none }
+  #sternblatt, .halm, .wandel, #funkeln * { animation: none }
   .spielt :is(.strich, .farbe, .arm, .aermel, .garbe, .kopf, .spica > *, .sternlinie, .sternpunkt, .lid.auf) { animation-duration: .01s; animation-delay: 0s; animation-iteration-count: 1 }
   .spielt :is(.haar, .spreu, .lid.zu, .flamme, .hauch, .ring, .tropfen, .fluss, .sehne), .gezeit { animation: none }
   :is(.gelenk, .auftritt, .ausgleich, .pfeil) { transform: none; animation: none !important }
@@ -586,7 +644,7 @@ th { font-weight: 500; color: var(--akzent) }
   .sun-times span { font-size: 15px; gap: 5px }
   .sun-times span svg { width: 18px }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px }
-  h1 { font-size: 32px }
+  h1 { font-size: min(32px, 3.75vw) }
   .control input { font-size: 15px }
   .control button { width: 40px }
   .control svg { width: 18px }
@@ -635,7 +693,12 @@ th { font-weight: 500; color: var(--akzent) }
   .hero, .summary { grid-template-columns: 100% }
   .hero, .hero.zeichen { grid-template-columns: 100% }
   .hero.zeichen #art { position: relative; top: 0 }
-  .hero { padding: 14px 0 60px; align-content: start; gap: 26px }
+  :root { --rahmen: 30px; --siegelmass: 60px }
+  .hero { padding: 38px 0 70px; align-content: start; gap: 30px }
+  .hero.zeichen { padding-top: 14px; gap: 48px }
+  #sternblatt { margin-top: 0 }
+  .intro, #sternblatt { padding-top: 8px }
+  nav > * { text-shadow: none !important }
   #art, #sternblatt { grid-column: 1; grid-row: auto }
   h1 { font-size: min(7.8vw, 44px) }
   form { margin-top: 18px }
@@ -709,7 +772,7 @@ th { font-weight: 500; color: var(--akzent) }
 @media print {
   :root { color-scheme: light; --page: 100%; --akzent: #8a4a24; --text: #111; --leise: #333; --linie: #bbb; --blatt: white; --auswahl: white }
   body, #reading p, #moment, #trio span { color: #111; background: white; font-size: 10.5pt }
-  header, #landschaft, .end, .toolbar { display: none }
+  header, .landschaft, #weite, #funkeln, .end, .toolbar { display: none }
   .summary { grid-template-columns: 60% 40% }
   .summary .wheel { print-color-adjust: exact }
   #result-daylight { background: white; border-color: var(--linie) }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#33525e">
+  <meta name="theme-color" content="#1d2c34">
   <meta name="description" content="Berechne dein Geburtshoroskop mit Sonne, Mond, Aszendent und einer persönlichen Sternenkarte. Alle Berechnungen laufen lokal.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <title>Geburtshimmel · Dein persönliches Horoskop</title>
@@ -17,6 +17,7 @@
   <script defer src="deutung.js"></script>
   <script defer src="jahr.js"></script>
   <script defer src="tageslicht.js"></script>
+  <script defer src="firmament.js"></script>
   <script defer src="figuren.js"></script>
   <script defer src="tierkreis.js"></script>
   <script defer src="sternenrad.js"></script>
@@ -26,41 +27,27 @@
   <script defer src="orakel.js"></script>
 </head>
 <body>
-  <svg id="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg id="landschaft" class="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
         <stop class="himmel1" offset="0"/><stop class="himmel1" offset=".13"/><stop class="himmel2" offset=".36"/>
         <stop class="himmel3" offset=".6"/><stop class="himmel4" offset=".78"/>
       </linearGradient>
       <linearGradient id="nachthimmel" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="var(--sumi)"/><stop offset=".13" stop-color="var(--sumi)"/><stop offset=".4" stop-color="#2b3d45"/><stop offset=".78" stop-color="var(--umi-tief)"/>
+        <stop class="nacht1" offset="0"/><stop class="nacht2" offset=".3"/><stop class="nacht3" offset=".5"/>
+        <stop class="nacht4" offset=".64"/><stop class="nacht5" offset=".735"/><stop class="nacht6" offset=".8"/>
       </linearGradient>
-      <pattern id="seigaiha" width="96" height="48" patternUnits="userSpaceOnUse">
-        <g fill="var(--wasser)" stroke="var(--welle)" stroke-width="3"><circle cx="48" cy="0" r="46.5"/><circle cx="48" cy="0" r="33"/><circle cx="48" cy="0" r="19.5"/><circle cx="48" cy="0" r="7"/><circle cx="0" cy="24" r="46.5"/><circle cx="0" cy="24" r="33"/><circle cx="0" cy="24" r="19.5"/><circle cx="0" cy="24" r="7"/><circle cx="96" cy="24" r="46.5"/><circle cx="96" cy="24" r="33"/><circle cx="96" cy="24" r="19.5"/><circle cx="96" cy="24" r="7"/><circle cx="48" cy="48" r="46.5"/><circle cx="48" cy="48" r="33"/><circle cx="48" cy="48" r="19.5"/><circle cx="48" cy="48" r="7"/><circle cx="0" cy="72" r="46.5"/><circle cx="0" cy="72" r="33"/><circle cx="0" cy="72" r="19.5"/><circle cx="0" cy="72" r="7"/><circle cx="96" cy="72" r="46.5"/><circle cx="96" cy="72" r="33"/><circle cx="96" cy="72" r="19.5"/><circle cx="96" cy="72" r="7"/><circle cx="48" cy="96" r="46.5"/><circle cx="48" cy="96" r="33"/><circle cx="48" cy="96" r="19.5"/><circle cx="48" cy="96" r="7"/></g>
-      </pattern>
-      <clipPath id="berg"><path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z"/></clipPath>
     </defs>
     <rect width="1600" height="900" fill="url(#bokashi)"/>
-    <g id="nacht"><rect width="1600" height="900" fill="url(#nachthimmel)"/><g id="nachtsterne" fill="var(--washi)"></g></g>
+    <g id="nacht"><rect width="1600" height="900" fill="url(#nachthimmel)"/><g id="firmament"></g></g>
     <g id="gestirne">
       <g id="ls-sonne"><circle r="62" fill="var(--karashi)"/><circle r="62" class="kontur" fill="none"/></g>
       <g id="ls-mond"><circle r="44" fill="var(--washi)"/><circle cx="-12" cy="-10" r="9" fill="var(--kiri-tief)"/><circle cx="14" cy="8" r="13" fill="var(--kiri-tief)"/><circle r="44" class="kontur" fill="none"/></g>
     </g>
-    <g fill="var(--nagisa)" class="dunst">
-      <path d="M-40 250H330a13 13 0 0 1 0 26H210a11 11 0 0 0 0 22H470a12 12 0 0 1 0 24H-40Z" opacity=".55"/>
-      <path d="M1640 150H1250a13 13 0 0 0 0 26H1390a11 11 0 0 1 0 22H1120a12 12 0 0 0 0 24H1640Z" opacity=".55"/>
-    </g>
-    <path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z" fill="var(--berg-fern)"/>
-    <path clip-path="url(#berg)" d="M860 380H1110V520L1066 494L1042 520L1016 482L990 528L964 488L936 524L914 498L880 520Z" fill="var(--washi)"/>
-    <path class="kontur" d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700"/>
-    <path d="M-20 720C120 610 240 600 380 660S640 740 800 690S1090 640 1240 690S1500 700 1620 630V900H-20Z" fill="var(--berg-nah)"/>
-    <path d="M-20 772C200 750 420 768 640 772S1200 752 1620 776V910H-20Z" fill="var(--sumi)"/>
-    <path d="M-20 778C200 756 420 774 640 778S1200 758 1620 782V910H-20Z" fill="url(#seigaiha)"/>
-    <g id="nacht-land" fill="var(--sumi)">
-      <path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z"/>
-      <path d="M-20 720C120 610 240 600 380 660S640 740 800 690S1090 640 1240 690S1500 700 1620 630V910H-20Z"/>
-    </g>
   </svg>
+  <div id="funkeln" aria-hidden="true"></div>
+  <div id="weite" aria-hidden="true"><div id="bahnen"></div></div>
+  <svg id="berge" class="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.2m3.7 0h.2m3.7 0h.2M8 17.5h.2m3.7 0h.2"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.75 2.5"/></symbol>
