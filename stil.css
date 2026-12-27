@@ -1,54 +1,30 @@
-@font-face {
-  font-family: Cormorant;
-  src: url("assets/cormorant-garamond-normal.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Cormorant;
-  src: url("assets/cormorant-garamond-italic.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("assets/dm-sans-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Cormorant;
-  src: url("assets/cormorant-garamond-ru-normal.woff2") format("woff2");
-  font-weight: 300 700;
-  unicode-range: U+0400-052F;
-  font-display: swap;
-}
-@font-face {
-  font-family: Cormorant;
-  src: url("assets/cormorant-garamond-ru-italic.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: italic;
-  unicode-range: U+0400-052F;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("assets/inter-ru-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  unicode-range: U+0400-052F;
-  font-display: swap;
-}
 :root {
+  /* Andrejs Farben (Mimisbrunnr/PARAZ/Ressourcen/farben/andrej-farben.css) */
+  --washi: #eef2f0; --kiri: #dfe6e4; --kiri-tief: #cdd6d5; --nagisa: #e7dcc6;
+  --karashi: #d0af4c; --karashi-tief: #a8862f; --kohaku: #b06a30; --kohaku-tief: #8a4a24;
+  --umi: #5f8794; --umi-tief: #33525e; --matsu: #41513f; --sumi-usu: #585047; --sumi: #2c2823;
+
+  /* Tag */
+  color-scheme: light;
+  --text: var(--sumi); --leise: var(--sumi-usu); --akzent: var(--kohaku-tief);
+  --grund: var(--washi); --blatt: var(--washi); --feld: #fff; --linie: #2c282340; --rand: var(--sumi);
+  --knopf: var(--kohaku-tief); --knopf-text: var(--washi); --auswahl: var(--nagisa);
+  --kopf: var(--washi); --kopf-aktiv: var(--karashi);
+  --h1: var(--umi-tief); --h2: var(--umi); --h3: var(--kiri-tief); --h4: var(--nagisa);
+  --berg-fern: var(--umi); --berg-nah: var(--matsu); --wasser: var(--umi-tief); --welle: var(--umi);
+
+  --serif: Vollkorn, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Alegreya Sans", Candara, Optima, sans-serif;
+  --header: clamp(74px, 9.6svh, 96px);
+  --page: min(88%, 1320px);
+}
+:root[data-theme=dark] {
   color-scheme: dark;
-  --gold: #f0cb8b;
-  --white: #faf6ef;
-  --muted: #b3bfce;
-  --line: #dfc59e40;
-  --panel: #0c1929;
-  --serif: Cormorant, Georgia, serif;
-  --header: clamp(80px, 10.4svh, 106px);
-  --page: min(86%, 1340px);
+  --text: var(--washi); --leise: var(--kiri-tief); --akzent: var(--karashi);
+  --grund: var(--sumi); --blatt: #2c2823; --feld: #3a352f; --linie: #eef2f03d; --rand: var(--nagisa);
+  --knopf: var(--karashi); --knopf-text: var(--sumi); --auswahl: var(--umi-tief);
+  --h1: var(--sumi); --h2: var(--umi-tief); --h3: var(--umi-tief); --h4: var(--umi);
+  --berg-fern: #2a434d; --berg-nah: #2b372a; --wasser: #22363e; --welle: var(--umi-tief);
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -57,25 +33,17 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   position: relative;
-  background: #04101e;
-  color: var(--white);
-  font: 400 16px/1.55 "DM Sans", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: var(--grund);
+  color: var(--text);
+  font: 400 17px/1.55 var(--sans);
+  overflow-x: clip;
 }
-body::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 32% 15% at 24% 87%, #010b1bb0, transparent),
-    linear-gradient(90deg, #04102233, #07122516 40%, transparent 65%),
-    url("assets/nachthimmel.webp") center bottom / 100% 100% no-repeat;
-}
-body.result::before {
-  height: max(850px,100vh);
-  mask-image: linear-gradient(black 55%, transparent);
-}
+#landschaft { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; stroke: none }
+#landschaft .kontur { stroke: var(--sumi); stroke-width: 3 }
+#landschaft .himmel1 { stop-color: var(--h1) } #landschaft .himmel2 { stop-color: var(--h2) }
+#landschaft .himmel3 { stop-color: var(--h3) } #landschaft .himmel4 { stop-color: var(--h4) }
+body.result:not(.reise) #landschaft, body:not(.reise) :is(#nacht, #nacht-land, #gestirne, #reise-weiter) { display: none }
+body.result header { background: var(--umi-tief); border-bottom: 3px solid var(--sumi) }
 .icons { width: 0; height: 0; position: absolute }
 svg {
   width: 21px;
@@ -96,7 +64,7 @@ button, input, select {
   padding: 0;
 }
 button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .18s, background-color .18s, box-shadow .2s }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--akzent); outline-offset: 4px }
 button:disabled { cursor: default }
 :focus:not(:focus-visible), #result-title:focus { outline: none }
 header { position: relative; z-index: 4 }
@@ -109,39 +77,36 @@ header { position: relative; z-index: 4 }
   width: min(89%, 1460px);
   margin: auto;
   justify-content: space-between;
-  border-bottom: 1px solid #decca431;
+  color: var(--kopf);
 }
 .brand {
   gap: 13px;
-  font: 600 29px/1 var(--serif);
-  text-transform: uppercase;
-  letter-spacing: .16em;
+  font: 700 30px/1 var(--serif);
 }
-.brand img { width: 46px; height: 46px }
-nav { gap: clamp(30px,3.4vw,60px); font-size: 15px; font-weight: 500; color: #e3e5e9 }
+.brand img { width: 50px; height: 50px }
+nav { gap: clamp(30px,3.4vw,60px); font-size: 18px; font-weight: 500 }
 nav > * { position: relative; height: 42px }
-nav > :hover, nav [aria-current], .toolbar button:hover { color: var(--gold) }
+nav > :hover, nav [aria-current] { color: var(--kopf-aktiv) }
+.toolbar button:hover { color: var(--akzent) }
 nav [aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 1px;
-  background: var(--gold);
+  height: 3px;
+  background: var(--kopf-aktiv);
 }
 .icon-button { justify-content: center; flex: none }
 .preferences, .languages { display: flex; align-items: center }
 .preferences {
   gap: 12px;
   margin-left: clamp(18px, 2.8vw, 45px);
-  color: var(--muted);
 }
 .topbar nav { margin-left: auto }
-#theme { width: 36px; height: 38px; color: var(--gold) }
-.languages { position: relative; font-size: 13px; font-weight: 600 }
-.languages::before { content: ""; height: 19px; width: 1px; background: var(--line); margin-right: 10px }
+#theme { width: 40px; height: 40px }
+.languages { position: relative; font-size: 16px; font-weight: 700 }
+.languages::before { content: ""; height: 19px; width: 1px; background: currentColor; opacity: .4; margin-right: 10px }
 .languages button { width: 35px; height: 38px }
-.languages [aria-pressed=true] { color: var(--gold) }
-.languages button:hover, #theme:hover { color: var(--white) }
+.languages [aria-pressed=true], .languages button:hover, #theme:hover { color: var(--kopf-aktiv) }
 .moon-icon, [data-theme=light] .sun-icon { display: none }
 [data-theme=light] .moon-icon { display: block }
 #menu-link { display: none }
@@ -149,99 +114,89 @@ nav [aria-current]::after {
   width: var(--page);
   margin: auto;
   display: grid;
-  grid-template-columns: 44% 56%;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  column-gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
 .hero {
   min-height: calc(100svh - var(--header));
-  padding: 3svh 0 11svh;
+  padding: 2svh 0 9svh;
 }
-.intro { padding-left: 5%; position: relative; z-index: 1 }
-.eyebrow {
-  text-transform: uppercase;
-  font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: .235em;
-  color: var(--gold);
-  font-weight: 600;
-  gap: 16px;
-}
-.flourish {
-  width: 54px;
-  height: 1px;
-  background: linear-gradient(90deg, #dcb77715, var(--gold));
+.intro, #sternblatt {
   position: relative;
+  z-index: 1;
+  padding: clamp(22px, 2.6vw, 38px);
+  background: var(--blatt);
+  border: 2px solid var(--rand);
+  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px;
+  box-shadow: 7px 8px 0 #2c282347;
 }
-.flourish::after {
-  content: "";
-  position: absolute;
-  top: -6px;
-  right: -2px;
-  width: 13px;
-  height: 13px;
-  background: var(--gold);
-  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
-}
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance }
+.hero { overflow-anchor: none }
+.hero.zeichen { align-items: start; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr) }
+.hero.zeichen .intro { display: none }
+.hero.zeichen #art { position: sticky; top: 14px }
+#sternblatt { grid-column: 1; grid-row: 1; animation: blatt .5s ease-out both }
+#art { grid-column: 2; grid-row: 1 }
+@keyframes blatt { from { opacity: 0; translate: -22px 0 } }
+#stern-name { font-size: clamp(44px, 4.6vw, 68px); line-height: 1; outline: none }
+#stern-zeit { margin-top: 6px; color: var(--akzent); font-weight: 700; font-size: 19px }
+#stern-bild { margin-top: 16px; font: italic 500 20px/1.45 var(--serif) }
+#stern-text p { margin-top: 13px }
+#stern-text .meta { color: var(--leise); border-block: 1px solid var(--linie); padding-block: 8px }
+#stern-zu { margin-top: 20px; font-weight: 700; min-height: 44px }
+.eyebrow { color: var(--akzent); font-weight: 700; font-size: 18px }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance }
 h1 {
-  margin: 21px 0 23px;
-  font-size: clamp(56px, 5.1vw, 82px);
-  line-height: .99;
-  letter-spacing: -.042em;
+  margin: 0 0 14px;
+  font-size: clamp(36px, 3.5vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -.012em;
 }
 #heading { white-space: nowrap }
-h1 em {
-  color: var(--gold);
-  font-weight: 500;
-  font-size: 1.19em;
-  letter-spacing: -.048em;
-  line-height: .99;
-}
 .subtitle {
   max-width: 415px;
-  color: #c9d1db;
-  font-size: clamp(16px,1.22vw,19px);
-  line-height: 1.6;
+  color: var(--leise);
+  font-size: 18px;
+  line-height: 1.5;
   text-wrap: pretty;
 }
-form { margin-top: 32px; width: min(100%, 458px); position: relative }
+form { margin-top: 20px; position: relative }
 .pair { display: grid; grid-template-columns: 1.14fr 1fr; gap: 16px }
 .field, fieldset { position: relative; min-width: 0 }
 form > .field, fieldset, fieldset > .field { margin-top: 19px }
-label, legend { display: block; font-size: 14px; font-weight: 500; line-height: 20px; color: #f0efed }
+label, legend { display: block; font-size: 16px; font-weight: 700; line-height: 20px }
 .label-row { gap: 7px }
-.info { display: flex; padding: 3px; margin: -3px; color: var(--muted) }
+.info { display: flex; padding: 3px; margin: -3px; color: var(--leise) }
 .info svg { width: 16px; height: 16px }
-.info:hover, .info[aria-expanded=true] { color: var(--gold) }
+.info:hover, .info[aria-expanded=true] { color: var(--akzent) }
 .control {
   position: relative;
-  margin-top: 8px;
-  height: 55px;
-  border-radius: 10px;
-  background: linear-gradient(115deg,#112035d9,#101e30c9);
-  border: 1px solid #9faab964;
-  color: var(--gold);
+  margin-top: 6px;
+  height: 50px;
+  border-radius: 3px;
+  background: var(--feld);
+  border: 1.5px solid var(--rand);
+  color: var(--akzent);
   transition: border-color .2s, box-shadow .2s;
 }
-.control:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px #f7d9a115 }
-.control:has([aria-invalid=true]) { border-color: #fa9b87 }
+.control:focus-within { border-color: var(--akzent); box-shadow: 0 0 0 3px var(--karashi) }
+.control:has([aria-invalid=true]) { border-color: var(--kohaku); box-shadow: 0 0 0 2px var(--kohaku) }
 .control > svg { margin: 0 14px 0 17px }
-.control button { height: 100%; width: 51px; color: var(--gold) }
-.control button:hover { color: white }
+.control button { height: 100%; width: 51px; color: var(--akzent) }
+.control button:hover { color: var(--text) }
 .control button:focus-visible { outline-offset: -5px; border-radius: 9px }
 .control input, select {
   min-width: 0;
   width: 100%;
   height: 100%;
   padding-right: 12px;
-  color: var(--white);
+  color: var(--text);
   font-size: 16px;
   outline: none;
 }
-input::placeholder { opacity: 1; color: #a6b0bd }
+input::placeholder { opacity: 1; color: var(--leise) }
 .control .native-picker { position: absolute; top: 0; left: 0; pointer-events: none; width: 44px; opacity: 0 }
 #town { padding-right: 0 }
-#town-toggle { color: #b2bfcc }
 #town-toggle svg { width: 18px }
 .popover {
   z-index: 3;
@@ -249,133 +204,224 @@ input::placeholder { opacity: 1; color: #a6b0bd }
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  border: 1px solid #8e8472;
-  background: #101f30;
-  border-radius: 10px;
-  box-shadow: 0 14px 40px #0008;
-  font-size: 14px;
+  border: 1.5px solid var(--rand);
+  background: var(--blatt);
+  border-radius: 3px;
+  box-shadow: 5px 6px 0 #2c282340;
+  font-size: 16px;
 }
 #time-tip { top: auto; bottom: calc(100% + 7px); left: auto; width: min(270px,80vw); padding: 14px 17px }
 #choices.above { top: auto; bottom: calc(100% + 5px) }
 #places { max-height: min(230px,34svh); overflow: auto; list-style: none; padding: 4px }
-#places li { padding: 9px 13px; border-radius: 6px }
+#places li { padding: 9px 13px; border-radius: 3px }
 #places [role=option] { cursor: pointer }
-#places [role=option]:hover, #places [aria-selected=true] { background: #26394d }
-#places span { color: var(--muted); font-size: .93em }
-#custom { width: 100%; border-top: 1px solid var(--line); padding: 12px 17px; text-align: left; color: var(--gold) }
+#places [role=option]:hover, #places [aria-selected=true] { background: var(--auswahl) }
+#places span { color: var(--leise); font-size: .93em }
+#custom { width: 100%; border-top: 1px solid var(--linie); padding: 12px 17px; text-align: left; color: var(--akzent) }
 fieldset { padding: 0; border: 0 }
 legend { margin-bottom: 9px; padding: 0 }
-#search-again { position: absolute; right: 0; top: -30px; color: var(--gold); font-size: 14px }
+#search-again { position: absolute; right: 0; top: -30px; color: var(--akzent); font-size: 16px }
 fieldset input, select { padding-left: 14px }
-option { background: var(--panel) }
-#error { margin-top: 13px; color: #ffb8a6; font-size: 14px }
-.time-help { margin-top: 9px; font-size: 13px; line-height: 1.45; color: var(--muted) }
+option { background: var(--blatt) }
+#error { margin-top: 13px; color: var(--akzent); font-weight: 700; font-size: 16px }
+.time-help { margin-top: 9px; font-size: 15px; line-height: 1.4; color: var(--leise) }
 #time-options { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 5px }
-#time-options label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 500; color: var(--white); font-size: 14px }
-#time-options input { width: 16px; height: 16px; margin: 0; accent-color: var(--gold); cursor: pointer }
+#time-options label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 500; color: var(--text); font-size: 16px }
+#time-options input { width: 16px; height: 16px; margin: 0; accent-color: var(--akzent); cursor: pointer }
 #birth-timing:has(#single-time[hidden]) { grid-template-columns: 1fr }
 #range-fields { margin-top: 13px; grid-template-columns: 1fr 1fr }
 #time-hint { margin-top: 5px }
 #daylight, #result-daylight {
   max-width: 500px;
   margin-top: 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 15px 19px;
-  background: linear-gradient(115deg,#112035ed,#0b192bf2);
-  font-size: 14px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
+  padding: 13px 17px;
+  background: var(--auswahl);
+  color: var(--text);
+  font-size: 15px;
   line-height: 1.5;
   break-inside: avoid;
 }
-.sun-date { margin-bottom: 9px; font-weight: 600; color: var(--white) }
+.sun-date { margin-bottom: 9px; font-weight: 600; color: var(--text) }
 p + .sun-date { margin-top: 20px }
 .sun-times { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: 13px }
-.sun-times > div + div { border-left: 1px solid var(--line); padding-left: 19px }
-.sun-times span { display: flex; align-items: center; gap: 8px; color: var(--gold); font-size: 14px }
-.sun-times strong { display: block; margin: 6px 0; font: 500 25px/1.1 "DM Sans", sans-serif; font-variant-numeric: tabular-nums }
-:is(#daylight,#result-daylight) small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--muted) }
-:is(#daylight,#result-daylight) b { color: var(--gold); font-weight: 600; white-space: nowrap }
-:is(#daylight,#result-daylight) p { border-top: 1px solid var(--line); padding-top: 11px }
+.sun-times > div + div { border-left: 1px solid var(--linie); padding-left: 19px }
+.sun-times span { display: flex; align-items: center; gap: 8px; color: var(--akzent); font-size: 16px }
+.sun-times strong { display: block; margin: 6px 0; font: 500 25px/1.1 var(--serif); font-variant-numeric: tabular-nums }
+:is(#daylight,#result-daylight) small { display: block; margin-top: 5px; font-size: 15px; color: var(--leise) }
+:is(#daylight,#result-daylight) b { color: var(--akzent); font-weight: 600; white-space: nowrap }
+:is(#daylight,#result-daylight) p { border-top: 1px solid var(--linie); padding-top: 11px }
 .primary {
   width: 100%;
-  min-height: 57px;
-  padding: 12px 22px;
+  min-height: 56px;
+  padding: 10px 22px;
   justify-content: center;
-  gap: 13px;
-  font-weight: 650;
-  font-size: 17px;
-  line-height: 1.4;
-  color: #1b1a1b;
-  border-radius: 10px;
-  background: linear-gradient(108deg, #e1b573 0%, #f6d69d 50%, #e8bb7a 100%);
-  border: 1px solid #ffe4ab9c;
-  box-shadow: 0 6px 26px #dca35a20, inset 0 1px 3px #fff3;
+  font: 700 21px/1.3 var(--serif);
+  color: var(--knopf-text);
+  border-radius: 3px;
+  background: var(--knopf);
+  box-shadow: 4px 5px 0 #2c282359;
 }
-.primary svg { width: 24px; height: 24px; stroke-width: 1.7 }
-.primary:hover { box-shadow: 0 6px 28px #dca35a4d, inset 0 0 28px #ffefbd69 }
-.primary:active { background: #e8bb7a }
-form .primary { margin-top: 25px }
-.privacy { justify-content: center; gap: 7px; color: #b8c2ce; font-size: 13px; margin-top: 17px; text-shadow: 0 1px 5px #000 }
+.primary svg { display: none }
+.primary:hover { translate: -1px -1px; box-shadow: 6px 7px 0 #2c282359 }
+.primary:active { translate: 3px 4px; box-shadow: 1px 1px 0 #2c282359 }
+form .primary { margin-top: 20px }
+.privacy { justify-content: center; gap: 7px; color: var(--leise); font-size: 15px; margin-top: 14px }
 .privacy svg { width: 15px; height: 15px }
 .wheel { width: 100%; position: relative; aspect-ratio: 1; justify-self: center }
-#art { width: min(105%, 74svh) }
-canvas { display: block; width: 100%; height: auto }
-#sign-buttons button {
-  position: absolute;
-  width: 9%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  color: #fff;
+#art { width: min(100%, 82svh); scroll-margin-top: 10px }
+#chart { display: block; width: 100%; height: auto; overflow: visible; stroke: none }
+#rad { display: block; width: 100%; height: auto; overflow: visible; stroke: none }
+#szene { width: 410px; height: 410px; stroke: none; stroke-width: 1 }
+#ring { transform-box: view-box; transform-origin: 360px 360px; transition: transform 1.3s cubic-bezier(.45, 0, .12, 1) }
+.scheibe { fill: var(--sumi) }
+.rahmen { fill: none; stroke: var(--sumi); stroke-width: 6 }
+.zeiger { fill: var(--karashi); stroke: var(--sumi); stroke-width: 2.5; stroke-linejoin: round }
+.feld-zeichen { cursor: pointer; outline: none }
+.feld-zeichen path { transition: fill .2s }
+.feld-zeichen .grund { stroke: var(--sumi); stroke-width: 4 }
+.feld-zeichen .namensfeld { fill: var(--washi); stroke: var(--sumi); stroke-width: 4 }
+.feld-zeichen text { font: 700 19px var(--serif); fill: var(--sumi); pointer-events: none }
+.glyphe { fill: none; stroke: var(--washi); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.glyphe.dunkel { stroke: var(--sumi) }
+.feld-zeichen:is(:hover, :focus-visible, .gewaehlt) .namensfeld { fill: var(--karashi) }
+.feld-zeichen:focus-visible .grund { stroke: var(--karashi) }
+.tuer { transition: transform .9s cubic-bezier(.6, 0, .2, 1) }
+.tuer .kante { stroke: var(--sumi); stroke-width: 2.5 }
+.offen .tuer.links { transform: translateX(-215px) }
+.offen .tuer.rechts { transform: translateX(215px) }
+
+/* Druck der Figur: erst die Tuschelinien, dann Platte für Platte die Farben */
+.strich { fill: none; stroke: var(--sumi); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1 }
+.strich.fein { stroke-width: 1.5 }
+.farbe { opacity: 0 }
+.spielt .strich { animation: ziehen 1.1s .1s ease-in-out forwards }
+.spielt .farbe { animation: drucken .42s calc(.5s + var(--n) * .23s) ease-out forwards }
+@keyframes ziehen { to { stroke-dashoffset: 0 } }
+@keyframes drucken { from { opacity: 0; transform: translate(9px, -7px) } 60% { opacity: 1; transform: translate(-1.5px, 1px) } to { opacity: 1; transform: none } }
+
+/* Bewegung: der Arm hebt die Ähre, dann erwacht der Stern */
+#szene :is(.arm, .aermel, .garbe, .kopf, .haar, .atmen, .halm, .straehne) { transform-box: view-box }
+.arm { transform-origin: 180px 208px; transform: rotate(34deg) }
+.aermel { transform-origin: 226px 184px; transform: rotate(-24deg) }
+.garbe { transform-origin: 238px 194px; transform: rotate(-8deg) }
+.kopf { transform-origin: 158px 180px; transform: rotate(9deg) }
+.spielt .arm { animation: heben 1.5s 2.7s cubic-bezier(.4, 0, .2, 1.15) forwards }
+.spielt .aermel { animation: aermel 1.9s 2.7s cubic-bezier(.4, 0, .3, 1.25) forwards, wehen 5.5s 4.6s ease-in-out infinite }
+.spielt .garbe { animation: heben 1.7s 2.7s cubic-bezier(.4, 0, .3, 1.3) forwards, wiegen 4.4s 4.5s ease-in-out infinite }
+.spielt .kopf { animation: heben 1.3s 3s ease-in-out forwards }
+@keyframes heben { to { transform: none } }
+@keyframes aermel { 45% { transform: rotate(-31deg) } 78% { transform: rotate(5deg) } to { transform: none } }
+@keyframes wehen { 50% { transform: rotate(2.6deg) skewX(-2deg) } }
+@keyframes wiegen { 50% { transform: rotate(4deg) } }
+.haar { transform-origin: 130px 130px }
+.spielt .haar { animation: haar 6s 2.4s ease-in-out infinite }
+@keyframes haar { 50% { transform: rotate(1.8deg) skewX(2deg) } }
+.straehne { transform-origin: 166px 108px }
+.halm { animation: halm 4.2s var(--d) ease-in-out infinite }
+@keyframes halm { 50% { transform: rotate(5deg) } }
+.lid { fill: none; stroke: var(--sumi); stroke-width: 1.8; stroke-linecap: round }
+.lid.zu { opacity: 0 } .lid.auf { opacity: 0 }
+.lid.auf circle { stroke: none }
+.spielt .lid.auf { animation: lid-auf 6s 4.1s infinite }
+.spielt .lid.zu { animation: erscheinen .3s 1.6s forwards, verschwinden .1s 4.1s forwards }
+@keyframes lid-auf { 0%, 92% { opacity: 1 } 94%, 97% { opacity: 0 } 99%, 100% { opacity: 1 } }
+@keyframes erscheinen { to { opacity: 1 } }
+@keyframes verschwinden { from { opacity: 1 } to { opacity: 0 } }
+.spica > * { transform: scale(0) }
+.spielt .spica > * { animation: aufgehen .7s 4.1s cubic-bezier(.3, 0, .3, 1.7) forwards, funkeln 3.2s 4.9s ease-in-out infinite }
+@keyframes aufgehen { to { transform: scale(1) } }
+@keyframes funkeln { 0%, 100% { transform: scale(1) } 50% { transform: scale(.72) } }
+.sternlinie { stroke: var(--washi); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .8 }
+.sternpunkt { fill: var(--washi); opacity: 0 }
+.spielt .sternlinie { animation: ziehen .35s calc(4.5s + var(--i) * .16s) linear forwards }
+.spielt .sternpunkt { animation: erscheinen .3s calc(4.7s + var(--i) * .16s) forwards }
+.spreu { opacity: 0; transform-box: fill-box; transform-origin: center }
+.spielt .spreu { animation: spreu 5s calc(4.2s + var(--i) * .42s) linear infinite }
+@keyframes spreu { 0% { opacity: 0; translate: 0 0; rotate: 0deg } 12%, 65% { opacity: 1 } 100% { opacity: 0; translate: var(--x) var(--y); rotate: 90deg } }
+/* Zeitreise zur Geburt */
+#chart text { text-anchor: middle; font: 700 17px var(--sans) }
+#chart #kt-jahr { font: 700 72px var(--serif); fill: var(--sumi); font-variant-numeric: lining-nums tabular-nums }
+#chart #kt-tag { font: 700 22px var(--serif); fill: var(--sumi); opacity: 0; transition: opacity .3s }
+.angekommen #chart #kt-tag { opacity: 1 }
+#kt-zahl { transition: opacity .35s }
+.offen #kt-zahl { opacity: 0 }
+.planet { transform-box: view-box; transform-origin: 360px 360px }
+.baut .planet { opacity: 0 }
+.baut.aufgang .planet { animation: aufgang .7s calc(var(--i) * .16s) cubic-bezier(.2, .8, .3, 1.15) both }
+@keyframes aufgang { from { opacity: 0; transform: translate(var(--x), var(--y)) } 25% { opacity: 1 } to { opacity: 1; transform: none } }
+.aspekt { stroke-dasharray: 1 }
+.baut .aspekt { stroke-dashoffset: 1 }
+.baut.linien .aspekt { animation: ziehen .45s calc(var(--i) * .05s) ease-out forwards }
+body.reise { overflow: hidden }
+/* Auch im Nachtthema beginnt die Reise mit dem Taghimmel; dunkel wird es, wenn die Sonne untergeht. */
+body.reise #landschaft {
+  --h1: var(--umi-tief); --h2: var(--umi); --h3: var(--kiri-tief); --h4: var(--nagisa);
+  --berg-fern: var(--umi); --berg-nah: var(--matsu); --wasser: var(--umi-tief); --welle: var(--umi);
 }
-#sign-buttons button:hover, #sign-buttons button:focus-visible { background: radial-gradient(#ffca7047, #ffca7000 70%) }
-#sign-buttons button::after {
-  content: attr(aria-label);
-  position: absolute;
-  bottom: 96%;
+body.reise:not(.landet) header { opacity: 0; visibility: hidden }
+body.result.reise header { transition: opacity .8s }
+body.reise :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .end) { opacity: 0; pointer-events: none }
+body.reise .summary .wheel { z-index: 2 }
+body.landet #landschaft { opacity: 0; transition: opacity .8s }
+body.landet :is(.toolbar, .report-switch, .summary > div:first-child, #reading, .end) { opacity: 1; transition: opacity .6s .35s }
+body.landet #trio div { animation: stempeln .4s calc(.5s + var(--i, 0) * .16s) ease-out both }
+#trio div:nth-child(2) { --i: 1 }
+#trio div:nth-child(3) { --i: 2 }
+@keyframes stempeln { from { opacity: 0; scale: 1.35 } 70% { scale: .97 } to { opacity: 1; scale: 1 } }
+#reise-weiter {
+  position: fixed;
+  z-index: 5;
   left: 50%;
-  transform: translateX(-50%);
-  padding: 5px 12px;
-  color: var(--gold);
-  background: #081522f2;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  opacity: 0;
-  border-radius: 6px;
-  pointer-events: none;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 6px 22px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--blatt);
+  border: 2px solid var(--rand);
+  border-radius: 3px;
 }
-#sign-buttons button:is(:hover, :focus-visible)::after { opacity: 1 }
+body.landet #reise-weiter { opacity: 0 }
+@media (prefers-reduced-motion: reduce) {
+  #ring, .tuer { transition: none }
+  #sternblatt, .halm { animation: none }
+  .spielt :is(.strich, .farbe, .arm, .aermel, .garbe, .kopf, .spica > *, .sternlinie, .sternpunkt, .lid.auf) { animation-duration: .01s; animation-delay: 0s; animation-iteration-count: 1 }
+  .spielt :is(.haar, .spreu, .lid.zu) { animation: none }
+}
 body:has(dialog[open]) { overflow: hidden }
 dialog {
-  color: var(--white);
-  background: radial-gradient(ellipse at 75% 0%, #163040, transparent 70%), var(--panel);
-  border: 1px solid #deba7970;
+  color: var(--text);
+  background: var(--blatt);
+  border: 2px solid var(--rand);
   padding: 0;
   max-height: 85svh;
   width: min(610px,92vw);
-  border-radius: 18px;
-  box-shadow: 0 30px 100px #000a;
+  border-radius: 4px;
+  box-shadow: 9px 10px 0 #2c282366;
   overscroll-behavior: contain;
 }
-dialog::backdrop { background: #010812c9; backdrop-filter: blur(7px) }
+dialog::backdrop { background: #33525ed9 }
 .dialog-body { padding: clamp(25px,5vw,46px) }
-#close { width: 40px; height: 40px; position: absolute; top: 13px; right: 13px; color: var(--gold) }
+#close { width: 40px; height: 40px; position: absolute; top: 13px; right: 13px; color: var(--akzent) }
 #close svg { width: 24px; height: 24px }
-h2 { font-size: clamp(36px,3.4vw,54px); line-height: 1.1; letter-spacing: -.03em }
-h3 { font-size: 29px; line-height: 1.15; margin: 26px 0 10px; color: var(--gold) }
+h2 { font-size: clamp(32px,3vw,46px); line-height: 1.1; letter-spacing: -.01em }
+h3 { font-size: 26px; line-height: 1.15; margin: 26px 0 10px; color: var(--akzent) }
 dialog h2 { margin: 16px 0 22px }
-dialog p, #reading p { color: #ced7e0; line-height: 1.72; margin: 10px 0 }
-.text-link, .sources a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
-.text-link:hover, .sources a:hover { color: var(--white) }
+dialog p, #reading p { line-height: 1.62; margin: 10px 0 }
+.text-link, .sources a { color: var(--akzent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
+.text-link:hover, .sources a:hover { color: var(--text) }
 #try { margin-top: 7px }
-.sources { font-size: 14px }
+.sources { font-size: 16px }
 #all-signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
-#all-signs button { border: 1px solid var(--line); padding: 8px 0; border-radius: 7px; font-size: 15px }
-#all-signs button:hover { background: #fff1 }
-#all-signs button[aria-pressed=true] { background: var(--gold); color: #101e2b }
-#sign-story .meta { color: var(--gold); font-size: 14px }
+#all-signs button { border: 1px solid var(--linie); padding: 8px 0; border-radius: 3px; font-size: 15px }
+#all-signs button:hover { background: var(--auswahl) }
+#all-signs button[aria-pressed=true] { background: var(--knopf); color: var(--knopf-text) }
+#sign-story .meta { color: var(--akzent); font-size: 16px }
 #horoskop { width: var(--page); margin: auto; padding-bottom: 75px }
-.toolbar { justify-content: space-between; padding: 28px 0 6px; color: #d3dae2; font-size: 15px }
+.toolbar { justify-content: space-between; padding: 28px 0 6px; color: var(--leise); font-size: 17px }
 .toolbar button { gap: 9px }
 .toolbar svg { width: 18px }
 .report-switch {
@@ -383,26 +429,26 @@ dialog p, #reading p { color: #ced7e0; line-height: 1.72; margin: 10px 0 }
   justify-content: center;
   margin: 8px auto 16px;
   width: min(100%, 440px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
   padding: 4px;
-  background: var(--panel);
+  background: var(--blatt);
 }
 .report-switch button {
   flex: 1;
   padding: 10px 4px;
-  border-radius: 8px;
+  border-radius: 3px;
   font-size: 15px;
   line-height: 1.35;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--leise);
 }
-.report-switch button:hover { color: var(--gold) }
-.report-switch button[aria-pressed=true] { color: var(--panel); background: var(--gold) }
-.fine, .year-birth { color: var(--muted); line-height: 1.6; font-size: 14px }
+.report-switch button:hover { color: var(--akzent) }
+.report-switch button[aria-pressed=true] { color: var(--knopf-text); background: var(--knopf) }
+.fine, .year-birth { color: var(--leise); line-height: 1.6; font-size: 16px }
 #asc-windows { margin: 25px 0; max-width: 500px }
 #asc-windows h2 { font-size: clamp(26px,2.2vw,34px); margin-bottom: 12px }
-#asc-windows details { border-top: 1px solid var(--line) }
+#asc-windows details { border-top: 1px solid var(--linie) }
 #asc-windows summary {
   display: grid;
   align-items: center;
@@ -415,27 +461,27 @@ dialog p, #reading p { color: #ced7e0; line-height: 1.72; margin: 10px 0 }
 #asc-windows summary::-webkit-details-marker { display: none }
 #asc-windows summary::after { content: "+"; font-size: 21px; font-weight: 400; text-align: center }
 #asc-windows details[open] summary::after { content: "−" }
-#asc-windows summary span { color: var(--white); font-size: 14px; font-variant-numeric: tabular-nums }
-#asc-windows small { display: block; color: var(--muted) }
+#asc-windows summary span { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums }
+#asc-windows small { display: block; color: var(--leise) }
 #asc-windows strong { font: 600 24px/1.1 var(--serif) }
 #asc-windows p { padding: 3px 0 14px }
-#asc-windows .fine { padding: 10px 0 0; border-top: 1px solid var(--line); font-size: 13px }
+#asc-windows .fine { padding: 10px 0 0; border-top: 1px solid var(--linie); font-size: 15px }
 #year-report { margin: 0 auto; max-width: 1180px; padding: 42px 0 }
 .year-intro { max-width: 770px; margin-bottom: 32px }
 .year-intro .lead { font-size: 20px; line-height: 1.6; margin: 20px 0 14px }
 .year-intro h1 { margin: 14px 0 }
 .months { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-bottom: 24px }
-.month { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: clamp(18px,2.1vw,30px); break-inside: avoid }
-.month-label { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px }
-.month-label span { text-transform: uppercase; font-weight: 600; color: var(--gold); font-size: 12px; letter-spacing: .14em }
-.month h3 { margin: 19px 0 10px; color: var(--white); font-size: clamp(27px,2.1vw,33px) }
-.month .contact { color: var(--muted); font-size: 14px; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
-.month .prompt { color: var(--gold); margin-top: 15px }
+.month { border: 1px solid var(--linie); background: var(--blatt); border-radius: 3px; padding: clamp(18px,2.1vw,30px); break-inside: avoid }
+.month-label { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; color: var(--leise); font-size: 16px }
+.month-label span { font-weight: 700; color: var(--akzent); font-size: 17px }
+.month h3 { margin: 19px 0 10px; color: var(--text); font-size: clamp(27px,2.1vw,33px) }
+.month .contact { color: var(--leise); font-size: 16px; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--linie) }
+.month .prompt { color: var(--akzent); margin-top: 15px }
 .summary { width: 100%; grid-template-columns: 52% 48%; padding-bottom: 25px }
 .summary > div:first-child { padding: 35px 0 }
 @media (min-width: 731px) {
   .summary:has(#asc-windows:not([hidden])) .wheel { align-self: start; margin-top: 35px }
-  .hero:has(#daylight:not([hidden])) #art {
+  .hero:has(#daylight:not([hidden])):not(.zeichen) #art {
     align-self: start;
     position: sticky;
     top: 12svh;
@@ -443,90 +489,84 @@ dialog p, #reading p { color: #ced7e0; line-height: 1.72; margin: 10px 0 }
   }
 }
 .summary h1 { font-size: clamp(45px,4.7vw,72px); margin: 22px 0 }
-#moment, #uncertain { color: #c1ccda; line-height: 1.65; max-width: 515px }
-#uncertain { margin-top: 16px; color: var(--gold) }
+#moment, #uncertain { color: var(--leise); line-height: 1.65; max-width: 515px }
+#uncertain { margin-top: 16px; color: var(--akzent) }
 #trio { display: grid; grid-template-columns: repeat(auto-fit,minmax(115px,1fr)); max-width: 560px; margin-top: 34px; gap: 16px }
-#trio span { font-size: 14px; color: #bcc7d5 }
-#trio strong { display: block; color: var(--gold); font: 500 clamp(26px,2.4vw,37px)/1.2 var(--serif); margin-top: 3px }
+#trio span { font-size: 16px; color: var(--leise) }
+#trio strong { display: block; color: var(--akzent); font: 500 clamp(26px,2.4vw,37px)/1.2 var(--serif); margin-top: 3px }
 #reading { max-width: 1000px; margin: auto }
-#reading section, #reading details { border-top: 1px solid var(--line); padding: 36px 0 }
+#reading section, #reading details { border-top: 1px solid var(--linie); padding: 36px 0 }
 #reading h2 { margin-bottom: 22px; font-size: clamp(35px,3vw,46px) }
 #reading article { display: grid; grid-template-columns: 31% auto; gap: 5%; padding: 18px 0 }
 #reading article h3 { margin: 0 0 8px }
 #reading article p { margin: 0 0 8px }
-#reading article small, #reading .note { color: var(--muted); font-size: 14px; line-height: 1.65 }
+#reading article small, #reading .note { color: var(--leise); font-size: 16px; line-height: 1.65 }
 #reading .lead { font-size: 19px; line-height: 1.65; max-width: 780px }
-#reading .reflection { color: var(--gold); font: italic 500 29px/1.28 var(--serif); max-width: 780px; margin-top: 22px }
-summary { cursor: pointer; font-size: 22px; color: var(--gold) }
+#reading .reflection { color: var(--akzent); font: italic 500 25px/1.35 var(--serif); max-width: 780px; margin-top: 22px }
+summary { cursor: pointer; font-size: 22px; color: var(--akzent) }
 table { width: 100%; border-collapse: collapse; margin: 20px 0; text-align: left }
-td, th { padding: 11px 6px; border-bottom: 1px solid #ffffff24 }
-th { font-weight: 500; color: var(--gold) }
+td, th { padding: 11px 6px; border-bottom: 1px solid var(--linie) }
+th { font-weight: 500; color: var(--akzent) }
 .end { padding-top: 25px; display: grid; width: min(100%,300px); margin: auto; gap: 20px }
 @media (min-width: 901px) and (max-height: 830px) {
   :root { --header: 76px }
-  .hero { padding: 24px 0 64px }
-  h1 { font-size: min(5.1vw, 8.6svh); margin: 16px 0 18px }
-  form { margin-top: 24px }
-  .control { height: 51px }
-  form > .field, fieldset { margin-top: 15px }
-  form .primary { margin-top: 21px; min-height: 54px }
-  .privacy { margin-top: 13px }
-  #art { width: min(105%, 75svh) }
+  .hero { padding: 8px 0 44px }
+  h1 { margin-bottom: 8px }
+  form { margin-top: 12px }
+  .control { height: 44px }
+  form > .field, fieldset { margin-top: 11px }
+  form .primary { margin-top: 14px; min-height: 50px }
+  .privacy { margin-top: 10px }
+  #art { width: min(100%, 84svh) }
 }
 @media (max-width: 1100px) {
   .months { grid-template-columns: repeat(2, minmax(0,1fr)) }
   :root { --page: 90% }
-  .intro { padding-left: 0 }
   .pair { gap: 12px }
   .control button { width: 43px }
   .control > svg { margin: 0 11px }
-  .hero { grid-template-columns: 45% 55% }
+  .hero { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 26px }
   .subtitle { max-width: 370px }
 }
 @media (max-width: 900px) {
   :root { --header: 74px }
   .brand { font-size: 23px; gap: 9px }
   .brand img { width: 38px; height: 38px }
-  nav { font-size: 14px; gap: 18px }
+  nav { font-size: 16px; gap: 18px }
   .preferences { gap: 6px; margin-left: 12px }
   .languages::before { margin-right: 6px }
   .languages button { width: 31px }
   :is(#daylight,#result-daylight) { padding: 13px }
   .sun-times > div + div { padding-left: 10px }
-  .sun-times span { font-size: 13px; gap: 5px }
+  .sun-times span { font-size: 15px; gap: 5px }
   .sun-times span svg { width: 18px }
-  .hero { grid-template-columns: 49% 51% }
-  h1 { font-size: 5.85vw }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px }
+  h1 { font-size: 32px }
   .control input { font-size: 15px }
   .control button { width: 40px }
   .control svg { width: 18px }
-  .eyebrow { font-size: 11px; gap: 10px }
-  .flourish { width: 39px }
   .subtitle { font-size: 16px }
-  #art { width: 110%; margin-right: -6% }
   #trio { gap: 13px }
   .summary h1 { font-size: 39px }
 }
 @media (max-width: 730px) {
   .months { grid-template-columns: 1fr }
   .report-switch { margin-top: 17px }
-  .report-switch button { font-size: 13px }
+  .report-switch button { font-size: 15px }
   #year-report { padding-top: 24px }
   .year-intro .lead { font-size: 17px }
-  #time-options label { font-size: 13px }
+  #time-options label { font-size: 15px }
   #asc-windows summary { grid-template-columns: 1.2fr 1fr 14px; gap: 6px }
   #asc-windows strong { font-size: 22px }
-  #asc-windows summary span { font-size: 13px }
+  #asc-windows summary span { font-size: 15px }
   :root { --page: min(88%,475px); --header: 68px }
-  body::before { background-size: cover, auto 100%; background-position: center, 66% bottom }
-  body:not(.result)::before { background-image: linear-gradient(#010b1877 58%,transparent 84%),url("assets/nachthimmel.webp") }
-  #menu-link { display: flex; width: 40px; height: 40px; color: var(--gold); margin-right: -7px }
+  #menu-link { display: flex; width: 40px; height: 40px; color: var(--kopf); margin-right: -7px }
   #menu-link svg { width: 25px; height: 25px }
   .preferences { margin: 0 6px 0 auto; gap: 2px }
-  .languages { font-size: 12px }
+  .languages { font-size: 14px }
   .languages button { width: 29px }
   .languages::before { margin-right: 4px }
-  .brand { font-size: 21px; gap: 6px; letter-spacing: .13em }
+  .brand { font-size: 21px; gap: 6px; }
   .brand img { width: 34px; height: 34px }
   nav {
     display: none;
@@ -538,43 +578,43 @@ th { font-weight: 500; color: var(--gold) }
     align-items: stretch;
     gap: 4px;
     padding: 10px 22px;
-    background: var(--panel);
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    box-shadow: 0 16px 50px #010817;
+    background: var(--blatt);
+    border-radius: 3px;
+    border: 1px solid var(--linie);
+    box-shadow: 5px 6px 0 #2c282359;
+    color: var(--text);
   }
   nav.open { display: flex }
+  nav > :hover, nav [aria-current] { color: var(--akzent) }
   nav [aria-current]::after { display: none }
   .hero, .summary { grid-template-columns: 100% }
-  .hero { padding: 42px 0 105px; align-content: start; gap: 26px }
-  .intro { text-align: center }
-  .intro .eyebrow { justify-content: center; gap: 15px }
-  .intro .eyebrow::after { content: ""; height: 1px; width: 39px; background: linear-gradient(90deg,var(--gold),transparent) }
-  .intro .flourish::after { display: none }
-  h1 { font-size: min(11.9vw,63px); margin: 16px 0 17px }
-  .subtitle { margin: auto; max-width: 360px; text-wrap: balance }
-  form { text-align: left; margin: 26px auto 0 }
+  .hero, .hero.zeichen { grid-template-columns: 100% }
+  .hero.zeichen #art { position: relative; top: 0 }
+  .hero { padding: 14px 0 60px; align-content: start; gap: 26px }
+  #art, #sternblatt { grid-column: 1; grid-row: auto }
+  h1 { font-size: min(7.8vw, 44px) }
+  form { margin-top: 18px }
   .pair { gap: 11px }
   .control { height: 52px }
   .control input { font-size: 16px; padding-right: 6px }
   .control button { width: 42px }
   form > .field, fieldset { margin-top: 16px }
   form .primary { min-height: 54px; margin-top: 21px }
-  .privacy { font-size: 12px; margin-top: 13px }
-  #art { width: min(111%,98vw); margin: 0 }
+  .privacy { font-size: 14px; margin-top: 13px }
+  #art { width: 96vw; margin: 0 calc(50% - 48vw) }
   .summary > div:first-child { padding: 35px 0 18px }
   #trio { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); gap: 12px }
   #trio strong { font-size: clamp(21px,5.6vw,27px) }
-  #trio span { font-size: 12px }
-  .summary .wheel { width: 108% }
+  #trio span { font-size: 14px }
+  .summary .wheel { width: 108%; order: -1; margin-top: 18px }
   #reading article { grid-template-columns: auto; gap: 11px; padding: 13px 0 }
   #reading .lead { font-size: 17px }
   #reading section, #reading details { padding: 26px 0 }
   #all-signs { gap: 5px }
-  #all-signs button { font-size: 13px }
+  #all-signs button { font-size: 15px }
   .dialog-body { padding: 30px 20px }
   table { overflow-wrap: anywhere; hyphens: auto }
-  td, th { padding: 9px 3px; font-size: 13px }
+  td, th { padding: 9px 3px; font-size: 15px }
   #trio strong, .summary h1 { overflow-wrap: anywhere; hyphens: auto }
 }
 @media screen and (max-width: 480px) {
@@ -583,103 +623,51 @@ th { font-weight: 500; color: var(--gold) }
     display: grid;
     grid-template-columns: 1fr 1.15fr .85fr;
     padding: 10px 0;
-    border-bottom: 1px solid #ffffff24;
+    border-bottom: 1px solid var(--linie);
   }
-  .positions td, .positions th { border: 0; padding: 2px 0; font-size: 14px }
+  .positions td, .positions th { border: 0; padding: 2px 0; font-size: 16px }
   .positions th:nth-child(4) { display: none }
-  .positions td:nth-child(4) { grid-column: 1 / -1; color: var(--muted); font-size: 13px }
+  .positions td:nth-child(4) { grid-column: 1 / -1; color: var(--leise); font-size: 15px }
   .positions :is(td, th):nth-child(3) { text-align: right }
 }
 @media (max-width: 385px) {
-  .brand { font-size: 18px; letter-spacing: .09em }
+  .brand { font-size: 18px }
   .brand img { width: 28px; height: 28px }
   .preferences { margin-right: 0 }
   #theme { width: 30px }
   .languages::before { display: none }
   .languages button { width: 28px }
-  .time-help, .sun-times span, :is(#daylight, #result-daylight) small { font-size: 12px }
+  .time-help, .sun-times span, :is(#daylight, #result-daylight) small { font-size: 14px }
   .sun-times span svg { display: none }
   .sun-times strong { font-size: 22px }
   :lang(ru) .label-row { gap: 4px }
-  :lang(ru) label { font-size: 12px }
+  :lang(ru) label { font-size: 14px }
   :lang(ru) .pair { grid-template-columns: 1fr 1fr }
   :lang(ru) #time-info svg { width: 13px }
-  .intro .eyebrow { gap: 9px; font-size: 10px; white-space: nowrap }
-  .intro .eyebrow::after, .intro .flourish { width: 23px }
   #trio { display: flex; flex-wrap: wrap; gap: 14px 20px }
   #trio div { flex: auto }
-  #reading td, #reading th { font-size: 12px }
+  #reading td, #reading th { font-size: 14px }
   #reading td:nth-child(3) { min-width: 43px }
   .summary h1 { font-size: 34px }
   #all-signs { grid-template-columns: repeat(2, 1fr) }
   .control button { width: 34px }
   .pair { gap: 8px }
-  label, legend { font-size: 13px }
+  label, legend { font-size: 15px }
   .control > svg { margin: 0 8px }
   .control input { font-size: 15px }
 }
 @media (max-width: 350px) {
-  .control input { font-size: 14px }
+  .control input { font-size: 16px }
   .control button { width: 31px }
   .control svg { width: 16px }
 }
-@media screen {
-  :root[data-theme=light] {
-    color-scheme: light;
-    --gold: #8c510e;
-    --white: #132d42;
-    --muted: #465e6a;
-    --line: #84582747;
-    --panel: #fffaf0;
-  }
-  [data-theme=light] body { background: #f9f4e9 }
-  [data-theme=light] body::before {
-    background-image:
-      radial-gradient(ellipse at 74% 69%, #ffd49569, transparent 34%),
-      linear-gradient(176deg, #f8f3e8fa 6%, #f8efdcf2 54%, #f3ddbcbf 78%, #c3ced8a8),
-      url("assets/nachthimmel.webp");
-    background-size: cover, cover, 100% 100%;
-    background-position: center bottom;
-  }
-  [data-theme=light] .topbar { border-color: var(--line) }
-  [data-theme=light] .brand img { filter: brightness(.5) saturate(1.7) }
-  [data-theme=light] :is(nav, label, legend, .toolbar, .subtitle, #moment, dialog p, #reading p) { color: #283f50 }
-  [data-theme=light] :is(.privacy, #town-toggle, #trio span, .time-help) { color: var(--muted); text-shadow: none }
-  [data-theme=light] :is(.control, #daylight, #result-daylight) {
-    background: #fffcf6ed;
-    border-color: #9c855f99;
-    box-shadow: 0 4px 12px #50350e09;
-  }
-  [data-theme=light] .control:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px #8c510e18 }
-  [data-theme=light] .control:has([aria-invalid=true]) { border-color: #a93520 }
-  [data-theme=light] .control button:hover { color: #442903 }
-  [data-theme=light] input::placeholder { color: #61707a }
-  [data-theme=light] :is(.popover, dialog) { background: var(--panel); box-shadow: 0 16px 54px #482f203b }
-  [data-theme=light] :is(#places [role=option]:hover, #places [aria-selected=true], #all-signs button:hover) { background: #f2e7d4 }
-  [data-theme=light] #all-signs button[aria-pressed=true] { background: var(--gold); color: #fff }
-  [data-theme=light] #error { color: #902c15 }
-  [data-theme=light] .primary {
-    background: linear-gradient(115deg,#163247,#294e63);
-    color: #fffaf0;
-    box-shadow: 0 7px 18px #283e5124;
-  }
-  [data-theme=light] .primary:hover { background: #28536e }
-  [data-theme=light] .primary svg { color: #f9d99d }
-  [data-theme=light] .wheel {
-    background: radial-gradient(circle closest-side, #182f44 0%, #142f45 79%, #59432c 79.5%, transparent 80%);
-    filter: drop-shadow(0 10px 24px #64441f29);
-  }
-  [data-theme=light] #sign-buttons button::after { color: #ffe4ae }
-  [data-theme=light] :is(td, th, .positions tr) { border-color: var(--line) }
-  [data-theme=light] #reading .reflection { color: var(--gold) }
-}
 @media print {
-  :root { color-scheme: light; --page: 100%; --gold: #594023; --white: #111; --muted: #333; --line: #bbb }
+  :root { color-scheme: light; --page: 100%; --akzent: #8a4a24; --text: #111; --leise: #333; --linie: #bbb; --blatt: white; --auswahl: white }
   body, #reading p, #moment, #trio span { color: #111; background: white; font-size: 10.5pt }
-  header, body::before, .end, .toolbar { display: none }
+  header, #landschaft, .end, .toolbar { display: none }
   .summary { grid-template-columns: 60% 40% }
-  .summary .wheel { background: #091829; print-color-adjust: exact }
-  #result-daylight { background: white; border-color: var(--line) }
+  .summary .wheel { print-color-adjust: exact }
+  #result-daylight { background: white; border-color: var(--linie) }
   body.result :is(#year-report, #natal-report) { display: block !important }
   .report-switch, #asc-windows summary::after { display: none }
   #year-report { break-before: page; padding: 0 }

@@ -239,7 +239,7 @@ const Forecast = (() => {
       </article>`;
     }).join("");
     return `<div class="year-intro">
-      <div class="eyebrow"><span class="flourish"></span>${tr("Jahreshoroskop", "Личный гороскоп")}</div>
+      <div class="eyebrow">${tr("Jahreshoroskop", "Личный гороскоп")}</div>
       <h1 id="year-title">${tr("Dein Jahr", "Твой год")} <em>2027</em></h1>
       <p class="year-birth"></p>
       <p class="lead">${lead}</p>

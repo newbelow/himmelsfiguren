@@ -48,27 +48,21 @@ form.addEventListener("input", event => {
 function formatDigits(input, separator) {
   input.addEventListener("input", event => {
     if (event.inputType?.startsWith("delete") || input.selectionStart !== input.value.length) return;
-    if (separator === "." && /^\d{4}-\d{2}-\d{2}$/.test(input.value)) {
-      input.value = input.value.split("-").reverse().join(".");
-      return;
-    }
-    const raw = input.value.replace(/[.\-/: ]/g, separator).replace(/[^\d.:]/g, "");
-    const parts = raw.split(separator);
-    const fields = separator === "." ? 3 : 2;
-    for (let i = 0; i < fields - 1; i++) {
-      if (parts[i]?.length > 2) {
-        parts.splice(i, 1, parts[i].slice(0, 2), parts[i].slice(2));
-      }
-    }
-    input.value = parts.slice(0, fields).join(separator);
+    if (separator === "." && /^\d{4}-\d{1,2}-\d{1,2}$/.test(input.value)) return;
+    input.value = Eingabe.gliedere(input.value, separator);
   });
 }
 formatDigits(dateField, ".");
-formatDigits(timeField, ":");
-for (const field of [fromField, untilField]) {
+dateField.addEventListener("blur", () => {
+  const stamp = Eingabe.datum(dateField.value, today);
+  if (stamp) dateField.value = Eingabe.datumText(stamp);
+  updateDaylight();
+});
+for (const field of [timeField, fromField, untilField]) {
   formatDigits(field, ":");
   field.addEventListener("blur", () => {
-    if (/^\d{1,2}$/.test(field.value)) field.value = field.value.padStart(2, "0") + ":00";
+    field.value = Eingabe.uhrzeit(field.value) ?? field.value;
+    updateDaylight();
   });
 }
 
@@ -76,7 +70,8 @@ for (const button of document.querySelectorAll(".picker")) {
   const picker = byId(button.dataset.for);
   const input = button.parentElement.querySelector("input:not(.native-picker)");
   button.addEventListener("click", () => {
-    picker.value = picker === calendar ? input.value.split(".").reverse().join("-") : input.value;
+    const stamp = picker === calendar ? Eingabe.datum(input.value, today) : null;
+    picker.value = picker === calendar ? (stamp ? new Date(stamp).toISOString().slice(0, 10) : "") : Eingabe.uhrzeit(input.value) ?? "";
     try {
       picker.showPicker();
     } catch {
@@ -300,31 +295,31 @@ function readPlace(quiet = false) {
 }
 
 function readDate(quiet = false) {
-  const date = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(dateField.value.trim());
-  if (!date) {
-    if (!quiet) fail(dateField, tr("Gib das Geburtsdatum im Format TT.MM.JJJJ ein.", "Введи дату рождения в формате ДД.ММ.ГГГГ."));
+  // Während des Tippens ist "19.09.19" noch der Anfang einer vierstelligen Jahreszahl.
+  if (quiet && document.activeElement === dateField && !/\d{4}/.test(dateField.value)) return;
+  const stamp = Eingabe.datum(dateField.value, today);
+  if (stamp === null) {
+    if (!quiet) fail(dateField, tr("Gib Tag, Monat und Jahr ein, zum Beispiel 24.12.1990 oder 241290.", "Введи день, месяц и год, например 24.12.1990 или 241290."));
     return;
   }
-  const [,day,month,year] = date.map(Number);
-  const stamp = Date.UTC(year, month - 1, day);
-  const midnight = new Date(stamp);
-  if (year < 1900 || midnight.getUTCDate() !== day || midnight.getUTCMonth() !== month - 1 || midnight.toISOString().slice(0,10) > calendar.max) {
-    if (!quiet) fail(dateField, tr("Bitte wähle ein gültiges Datum zwischen 01.01.1900 und heute.", "Выбери существующую дату с 01.01.1900 по сегодняшний день."));
+  if (Number.isNaN(stamp)) {
+    if (!quiet) fail(dateField, tr("Dieses Datum gibt es nicht, oder es liegt außerhalb von 1900 bis heute.", "Такой даты нет, или она вне периода с 1900 года по сегодня."));
     return;
   }
+  if (!quiet) dateField.value = Eingabe.datumText(stamp);
   return stamp;
 }
 
 function localTime(stamp, input) {
-  const time = /^(\d{1,2}):(\d{2})$/.exec(input);
-  if (!time || Number(time[1]) > 23 || Number(time[2]) > 59) return;
-  return stamp + (Number(time[1]) * 60 + Number(time[2])) * 60000;
+  const time = Eingabe.uhrzeit(input);
+  if (!time || time === "24:00") return;
+  const [hours, minutes] = time.split(":").map(Number);
+  return stamp + (hours * 60 + minutes) * 60000;
 }
 
 function rangeTime(stamp, field) {
-  const value = field.value.trim();
-  if (field === untilField && /^24(:00)?$/.test(value)) return stamp + 86400000;
-  return localTime(stamp, /^\d{1,2}$/.test(value) ? value + ":00" : value);
+  if (field === untilField && Eingabe.uhrzeit(field.value) === "24:00") return stamp + 86400000;
+  return localTime(stamp, field.value);
 }
 
 function updateDaylight() {
@@ -381,7 +376,7 @@ function readBirth() {
   if (rangeMode.checked) return readRange(stamp);
   const approximate = !timeField.value.trim();
   const wall = localTime(stamp, approximate ? "12:00" : timeField.value.trim());
-  if (wall === undefined) return fail(timeField, tr("Gib eine Uhrzeit von 00:00 bis 23:59 ein oder lass das Feld leer.", "Введи время с 00:00 до 23:59 или оставь поле пустым."));
+  if (wall === undefined) return fail(timeField, tr("Gib eine Uhrzeit ein, zum Beispiel 13:30 oder 1330, oder lass das Feld leer.", "Введи время, например 13:30 или 1330, или оставь поле пустым."));
   const place = readPlace();
   if (!place) return;
   const instants = Sky.instants(wall, place.zone);
@@ -431,6 +426,7 @@ byId("natal-switch").addEventListener("click", () => selectReport(false));
 byId("year-switch").addEventListener("click", () => selectReport(true));
 
 function showResult(data, refocus = true) {
+  Reise.stop();
   currentChart = data;
   byId("year-report").replaceChildren();
   const {title, synthesis, trio} = Reading.overview(data);
@@ -472,8 +468,8 @@ function showResult(data, refocus = true) {
   document.body.classList.add("result");
   selectReport(!refocus && !byId("year-report").hidden);
   if (refocus) {
-    byId("result-title").focus({preventScroll:true});
     window.scrollTo(0,0);
+    Reise.start(data, () => byId("result-title").focus({preventScroll:true}));
   }
 }
 
@@ -496,6 +492,8 @@ form.addEventListener("submit", event => {
 });
 
 function home(reset = false) {
+  Wheel.close();
+  Reise.stop();
   currentChart = null;
   selectReport(false);
   byId("year-report").replaceChildren();
@@ -521,6 +519,7 @@ byId("restart").addEventListener("click", () => home(true));
 byId("print").addEventListener("click", () => window.print());
 let folded;
 window.addEventListener("beforeprint", () => {
+  Reise.stop();
   if (currentChart) renderForecast();
   folded = document.querySelectorAll("details:not([open])");
   for (const section of folded) section.open = true;
@@ -588,6 +587,7 @@ document.addEventListener("pointerdown", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
+    Reise.skip();
     hideChoices();
     toggleTimeInfo(false);
     toggleMenu(false);
@@ -598,7 +598,7 @@ function themeLabel() {
   const title = light ? tr("Dunkles Design", "Тёмная тема") : tr("Helles Design", "Светлая тема");
   byId("theme").title = title;
   byId("theme").setAttribute("aria-label", title);
-  document.querySelector('meta[name="theme-color"]').content = light ? "#fbf5e8" : "#06101d";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#33525e" : "#2c2823";
 }
 
 function changeLanguage(next) {
@@ -612,15 +612,16 @@ function changeLanguage(next) {
   if (selected) town.value = label(selected);
   Reading.signs.forEach((name, i) => {
     byId("all-signs").children[i].textContent = name;
-    byId("sign-buttons").children[i].setAttribute("aria-label", name);
+    Wheel.rename(i, name);
   });
+  Wheel.retell();
   updateDaylight();
   if (currentChart) showResult(currentChart, false);
 }
 
 function rememberPreferences() {
   try {
-    localStorage.setItem("astralis.display", JSON.stringify({language, theme: document.documentElement.dataset.theme}));
+    localStorage.setItem("geburtshimmel.display", JSON.stringify({language, theme: document.documentElement.dataset.theme}));
   } catch {
     // Display settings still work when the browser blocks storage for local files.
   }
@@ -637,12 +638,12 @@ for (const button of document.querySelectorAll(".languages button")) {
     rememberPreferences();
   });
 }
-Wheel.init(openModal);
+Wheel.init();
 let preferences;
 try {
-  preferences = JSON.parse(localStorage.getItem("astralis.display"));
+  preferences = JSON.parse(localStorage.getItem("geburtshimmel.display"));
 } catch {
   preferences = null;
 }
-document.documentElement.dataset.theme = preferences?.theme === "light" ? "light" : "dark";
+document.documentElement.dataset.theme = preferences?.theme === "dark" ? "dark" : "light";
 changeLanguage(preferences?.language === "ru" ? "ru" : "de");

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#06101d">
+  <meta name="theme-color" content="#33525e">
   <meta name="description" content="Berechne dein Geburtshoroskop mit Sonne, Mond, Aszendent und einer persönlichen Sternenkarte. Alle Berechnungen laufen lokal.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
-  <title>Astralis · Dein persönliches Horoskop</title>
+  <title>Geburtshimmel · Dein persönliches Horoskop</title>
   <link rel="icon" href="assets/signet.svg">
   <link rel="stylesheet" href="stil.css">
   <script defer src="lib/astronomy.js"></script>
@@ -17,11 +17,49 @@
   <script defer src="deutung.js"></script>
   <script defer src="jahr.js"></script>
   <script defer src="tageslicht.js"></script>
+  <script defer src="figuren.js"></script>
   <script defer src="sternenrad.js"></script>
   <script defer src="lib/orte.js"></script>
+  <script defer src="eingabe.js"></script>
+  <script defer src="reise.js"></script>
   <script defer src="orakel.js"></script>
 </head>
 <body>
+  <svg id="landschaft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
+        <stop class="himmel1" offset="0"/><stop class="himmel1" offset=".13"/><stop class="himmel2" offset=".36"/>
+        <stop class="himmel3" offset=".6"/><stop class="himmel4" offset=".78"/>
+      </linearGradient>
+      <linearGradient id="nachthimmel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--sumi)"/><stop offset=".13" stop-color="var(--sumi)"/><stop offset=".4" stop-color="#2b3d45"/><stop offset=".78" stop-color="var(--umi-tief)"/>
+      </linearGradient>
+      <pattern id="seigaiha" width="96" height="48" patternUnits="userSpaceOnUse">
+        <g fill="var(--wasser)" stroke="var(--welle)" stroke-width="3"><circle cx="48" cy="0" r="46.5"/><circle cx="48" cy="0" r="33"/><circle cx="48" cy="0" r="19.5"/><circle cx="48" cy="0" r="7"/><circle cx="0" cy="24" r="46.5"/><circle cx="0" cy="24" r="33"/><circle cx="0" cy="24" r="19.5"/><circle cx="0" cy="24" r="7"/><circle cx="96" cy="24" r="46.5"/><circle cx="96" cy="24" r="33"/><circle cx="96" cy="24" r="19.5"/><circle cx="96" cy="24" r="7"/><circle cx="48" cy="48" r="46.5"/><circle cx="48" cy="48" r="33"/><circle cx="48" cy="48" r="19.5"/><circle cx="48" cy="48" r="7"/><circle cx="0" cy="72" r="46.5"/><circle cx="0" cy="72" r="33"/><circle cx="0" cy="72" r="19.5"/><circle cx="0" cy="72" r="7"/><circle cx="96" cy="72" r="46.5"/><circle cx="96" cy="72" r="33"/><circle cx="96" cy="72" r="19.5"/><circle cx="96" cy="72" r="7"/><circle cx="48" cy="96" r="46.5"/><circle cx="48" cy="96" r="33"/><circle cx="48" cy="96" r="19.5"/><circle cx="48" cy="96" r="7"/></g>
+      </pattern>
+      <clipPath id="berg"><path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z"/></clipPath>
+    </defs>
+    <rect width="1600" height="900" fill="url(#bokashi)"/>
+    <g id="nacht"><rect width="1600" height="900" fill="url(#nachthimmel)"/><g id="nachtsterne" fill="var(--washi)"></g></g>
+    <g id="gestirne">
+      <g id="ls-sonne"><circle r="62" fill="var(--karashi)"/><circle r="62" class="kontur" fill="none"/></g>
+      <g id="ls-mond"><circle r="44" fill="var(--washi)"/><circle cx="-12" cy="-10" r="9" fill="var(--kiri-tief)"/><circle cx="14" cy="8" r="13" fill="var(--kiri-tief)"/><circle r="44" class="kontur" fill="none"/></g>
+    </g>
+    <g fill="var(--nagisa)" class="dunst">
+      <path d="M-40 250H330a13 13 0 0 1 0 26H210a11 11 0 0 0 0 22H470a12 12 0 0 1 0 24H-40Z" opacity=".55"/>
+      <path d="M1640 150H1250a13 13 0 0 0 0 26H1390a11 11 0 0 1 0 22H1120a12 12 0 0 0 0 24H1640Z" opacity=".55"/>
+    </g>
+    <path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z" fill="var(--berg-fern)"/>
+    <path clip-path="url(#berg)" d="M860 380H1110V520L1066 494L1042 520L1016 482L990 528L964 488L936 524L914 498L880 520Z" fill="var(--washi)"/>
+    <path class="kontur" d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700"/>
+    <path d="M-20 720C120 610 240 600 380 660S640 740 800 690S1090 640 1240 690S1500 700 1620 630V900H-20Z" fill="var(--berg-nah)"/>
+    <path d="M-20 772C200 750 420 768 640 772S1200 752 1620 776V910H-20Z" fill="var(--sumi)"/>
+    <path d="M-20 778C200 756 420 774 640 778S1200 758 1620 782V910H-20Z" fill="url(#seigaiha)"/>
+    <g id="nacht-land" fill="var(--sumi)">
+      <path d="M620 700C760 640 850 520 960 430Q985 408 1012 428C1120 520 1230 640 1420 700Z"/>
+      <path d="M-20 720C120 610 240 600 380 660S640 740 800 690S1090 640 1240 690S1500 700 1620 630V910H-20Z"/>
+    </g>
+  </svg>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.2m3.7 0h.2m3.7 0h.2M8 17.5h.2m3.7 0h.2"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.75 2.5"/></symbol>
@@ -39,7 +77,7 @@
   </svg>
   <header>
     <div class="topbar">
-      <a class="brand" href="#orakel" aria-label="Astralis – zum Orakel"><img src="assets/signet.svg" alt="">Astralis</a>
+      <a class="brand" href="#orakel" aria-label="Geburtshimmel – zum Orakel"><img src="assets/signet.svg" alt=""><span id="brand-name">Geburtshimmel</span></a>
       <nav aria-label="Hauptnavigation">
         <a href="#orakel" id="home-link" aria-current="page">Orakel</a>
         <button id="signs-link">Sternzeichen</button>
@@ -64,8 +102,7 @@
   <main>
     <section id="orakel" class="hero" aria-labelledby="heading">
       <div class="intro">
-        <div class="eyebrow"><span class="flourish"></span>Astrologisches Orakel</div>
-        <h1 id="heading">Dein persönliches<br><em>Horoskop</em></h1>
+        <h1 id="heading">Dein persönliches<br>Horoskop</h1>
         <p class="subtitle">Entdecke deine persönliche Sternenkarte und dein Jahreshoroskop für 2027.</p>
         <form id="birth" autocomplete="off" novalidate>
           <div class="pair" id="birth-timing">
@@ -73,7 +110,7 @@
               <label for="date">Geburtsdatum</label>
               <div class="control">
                 <button type="button" class="icon-button picker" data-for="calendar-picker" aria-label="Kalender öffnen"><svg><use href="#calendar"/></svg></button>
-                <input id="date" inputmode="numeric" placeholder="TT.MM.JJJJ" required maxlength="10" spellcheck="false">
+                <input id="date" inputmode="numeric" placeholder="TT.MM.JJJJ" required maxlength="14" spellcheck="false">
                 <input type="date" class="native-picker" id="calendar-picker" min="1900-01-01" tabindex="-1" aria-hidden="true">
               </div>
             </div>
@@ -85,7 +122,7 @@
               <div id="time-tip" class="popover" hidden>Gib die damalige Ortszeit ein. Weißt du nur noch, ob es hell oder dunkel war? Lass die Zeit frei und wähle Datum und Ort. Die Sonnenzeiten helfen dir, den Zeitraum einzugrenzen.</div>
               <div class="control">
                 <button type="button" class="icon-button picker" data-for="clock-picker" aria-label="Uhrzeit auswählen"><svg><use href="#clock"/></svg></button>
-                <input id="time" inputmode="numeric" placeholder="HH:MM" aria-describedby="time-tip" maxlength="5" spellcheck="false">
+                <input id="time" inputmode="numeric" placeholder="HH:MM" aria-describedby="time-tip" maxlength="9" spellcheck="false">
                 <input type="time" class="native-picker" id="clock-picker" tabindex="-1" aria-hidden="true">
               </div>
             </div>
@@ -103,7 +140,7 @@
               <label for="time-from">Von</label>
               <div class="control">
                 <button type="button" class="icon-button picker" data-for="from-picker" aria-label="Anfangszeit auswählen"><svg><use href="#clock"/></svg></button>
-                <input id="time-from" inputmode="numeric" placeholder="18:00" maxlength="5" aria-describedby="range-help">
+                <input id="time-from" inputmode="numeric" placeholder="18:00" maxlength="9" aria-describedby="range-help">
                 <input type="time" class="native-picker" id="from-picker" tabindex="-1" aria-hidden="true">
               </div>
             </div>
@@ -111,7 +148,7 @@
               <label for="time-until">Bis</label>
               <div class="control">
                 <button type="button" class="icon-button picker" data-for="until-picker" aria-label="Endzeit auswählen"><svg><use href="#clock"/></svg></button>
-                <input id="time-until" inputmode="numeric" placeholder="23:00" maxlength="5" aria-describedby="range-help">
+                <input id="time-until" inputmode="numeric" placeholder="23:00" maxlength="9" aria-describedby="range-help">
                 <input type="time" class="native-picker" id="until-picker" tabindex="-1" aria-hidden="true">
               </div>
             </div>
@@ -159,13 +196,18 @@
         </form>
         <noscript>Bitte aktiviere JavaScript in deinem Browser, um das Orakel zu nutzen.</noscript>
       </div>
-      <div class="wheel" id="art" role="group" aria-label="Die zwölf Sternzeichen erkunden">
-        <canvas id="dial" width="1440" height="1440" aria-hidden="true"></canvas>
-        <div id="sign-buttons"></div>
-      </div>
+      <div class="wheel" id="art" role="group" aria-label="Die zwölf Sternzeichen erkunden"></div>
+      <article id="sternblatt" aria-labelledby="stern-name" hidden>
+        <h2 id="stern-name" tabindex="-1"></h2>
+        <p id="stern-zeit"></p>
+        <p id="stern-bild"></p>
+        <div id="stern-text"></div>
+        <button type="button" id="stern-zu" class="text-link">Zurück zur Eingabe</button>
+      </article>
     </section>
 
     <section id="horoskop" hidden aria-labelledby="result-title">
+      <button type="button" id="reise-weiter">Überspringen</button>
       <div class="toolbar">
         <button id="edit"><svg><use href="#arrow"/></svg>Angaben ändern</button>
         <button id="print"><svg><use href="#printer"/></svg>Drucken</button>
@@ -177,7 +219,7 @@
       <div id="natal-report">
       <div class="summary">
         <div>
-          <div class="eyebrow"><span class="flourish"></span>Dein Geburtshoroskop</div>
+          <div class="eyebrow">Dein Geburtshoroskop</div>
           <h1 id="result-title" tabindex="-1"></h1>
           <p id="moment"></p>
           <p id="uncertain" hidden></p>
@@ -185,7 +227,7 @@
           <div id="asc-windows" hidden></div>
           <div id="result-daylight" hidden></div>
         </div>
-        <div class="wheel"><canvas id="chart" width="1440" height="1440" role="img" aria-label="Die Sternenkarte zu deinen Angaben. Alle Positionen und Winkel stehen im Text."></canvas></div>
+        <div class="wheel"><svg id="chart" viewBox="0 0 720 720" role="img" aria-label="Die Sternenkarte zu deinen Angaben. Alle Positionen und Winkel stehen im Text."></svg></div>
       </div>
       <div id="reading"></div>
       </div>
@@ -200,33 +242,33 @@
   <dialog id="modal" aria-labelledby="modal-heading">
     <div class="dialog-body">
       <button id="close" class="icon-button" aria-label="Schließen" autofocus><svg><use href="#cross"/></svg></button>
-      <div class="eyebrow"><span class="flourish"></span>Astralis</div>
+      <div class="eyebrow">Geburtshimmel</div>
       <h2 id="modal-heading"></h2>
       <div id="glossary" hidden>
         <div id="all-signs" aria-label="Sternzeichen auswählen"></div>
         <div id="sign-story" aria-live="polite"></div>
       </div>
       <div id="explanation" hidden>
-        <p>Wähle deinen Geburtsort aus der Liste und trage dein Geburtsdatum ein. Kennst du die Uhrzeit, gib sie so ein, wie sie damals vor Ort auf der Uhr stand. Astralis berücksichtigt die Zeitzone und die damalige Sommerzeit.</p>
+        <p>Wähle deinen Geburtsort aus der Liste und trage dein Geburtsdatum ein. Kennst du die Uhrzeit, gib sie so ein, wie sie damals vor Ort auf der Uhr stand. Geburtshimmel berücksichtigt die Zeitzone und die damalige Sommerzeit.</p>
         <button class="text-link" id="try">Mit einem Beispiel ausprobieren <span aria-hidden="true">→</span></button>
         <h3>Was wird berechnet?</h3>
-        <p>Astralis bestimmt, wo Sonne, Mond, die sieben anderen Planeten und der Zwergplanet Pluto von der Erde aus am Himmel standen. Der westliche, tropische Tierkreis teilt die scheinbare Sonnenbahn ab dem Frühlingspunkt in zwölf gleich große Zeichen.</p>
+        <p>Geburtshimmel bestimmt, wo Sonne, Mond, die sieben anderen Planeten und der Zwergplanet Pluto von der Erde aus am Himmel standen. Der westliche, tropische Tierkreis teilt die scheinbare Sonnenbahn ab dem Frühlingspunkt in zwölf gleich große Zeichen.</p>
         <p>Der <strong>Aszendent</strong> ist der Punkt auf dieser Bahn, der am östlichen Horizont aufgeht. Sein Zeichen bildet das erste von zwölf <strong>Häusern</strong>. Jedes Haus entspricht hier einem ganzen Zeichen und steht für einen Lebensbereich.</p>
         <p><strong>Aspekte</strong> sind bestimmte Winkel zwischen zwei Gestirnen. Das Orakel berücksichtigt 0°, 60°, 90°, 120° und 180°. Es erlaubt bis zu 6° Abweichung, bei 60° bis zu 4° und bei Sonne oder Mond jeweils 2° mehr.</p>
         <h3>„Es war schon dunkel“</h3>
-        <p>Eine solche Erinnerung hilft, den Zeitraum einzugrenzen. Nach Sonnenuntergang bleibt es noch eine Weile hell. Als Anhaltspunkt zeigt Astralis die <strong>bürgerliche Dämmerung</strong>. Sie endet abends und beginnt morgens, wenn die Sonne sechs Grad unter dem Horizont steht. Auch danach kann am Abend noch Restlicht zu sehen sein.</p>
+        <p>Eine solche Erinnerung hilft, den Zeitraum einzugrenzen. Nach Sonnenuntergang bleibt es noch eine Weile hell. Als Anhaltspunkt zeigt Geburtshimmel die <strong>bürgerliche Dämmerung</strong>. Sie endet abends und beginnt morgens, wenn die Sonne sechs Grad unter dem Horizont steht. Auch danach kann am Abend noch Restlicht zu sehen sein.</p>
         <p>Alle Sonnenzeiten gelten für die damalige Ortszeit und einen freien Horizont. Berge, Gebäude und Wolken beeinflussen, wie hell es tatsächlich wirkte. In hohen Breiten kann die Sonne den ganzen Tag über oder unter dem Horizont bleiben.</p>
         <h3>Was ändert die Uhrzeit?</h3>
         <p>Bleibt das Zeitfeld leer, zeigt die Karte den Himmel um 12 Uhr als Vergleich. Wechselt ein Gestirn im Laufe des Tages das Zeichen, findest du beide Möglichkeiten in der Übersicht. Aszendent und Häuser bleiben offen.</p>
-        <p>Mit „Uhrzeit geschätzt“ kannst du verschiedene Zeiten ausprobieren. Kennst du einen Zeitraum, gib die früheste und die späteste mögliche Ortszeit ein. Astralis zeigt dir, wann der Aszendent wechselt. Für die Sternenkarte dient die Mitte des Zeitraums als Orientierung.</p>
+        <p>Mit „Uhrzeit geschätzt“ kannst du verschiedene Zeiten ausprobieren. Kennst du einen Zeitraum, gib die früheste und die späteste mögliche Ortszeit ein. Geburtshimmel zeigt dir, wann der Aszendent wechselt. Für die Sternenkarte dient die Mitte des Zeitraums als Orientierung.</p>
         <h3>Dein Jahreshoroskop 2027</h3>
-        <p>Ein Transit ist ein Winkel, den ein wanderndes Gestirn zu einer Position in deiner Geburtskarte bildet. Astralis wählt für jeden Monat eine solche Begegnung aus. Die Daten gelten für die Zeitzone deines Geburtsorts. Bei einer unsicheren Uhrzeit können sich auch die Tage verschieben.</p>
+        <p>Ein Transit ist ein Winkel, den ein wanderndes Gestirn zu einer Position in deiner Geburtskarte bildet. Geburtshimmel wählt für jeden Monat eine solche Begegnung aus. Die Daten gelten für die Zeitzone deines Geburtsorts. Bei einer unsicheren Uhrzeit können sich auch die Tage verschieben.</p>
         <h3>Wie lese ich die Deutung?</h3>
         <p>Die Positionen sind astronomisch berechnet. Die Deutungen folgen astrologischen Traditionen und dienen zur Selbstreflexion. Für Vorhersagen oder Persönlichkeitsbestimmungen ist Astrologie wissenschaftlich nicht belegt.</p>
         <h3>Datenschutz und Quellen</h3>
-        <p>Deine Geburtsangaben werden nur im Browser verarbeitet. Die Seite merkt sich ausschließlich Sprache und Design. Für ältere Geburtsdaten können historische Ortszeiten je nach Browser ungenau sein.</p>
+        <p>Deine Geburtsangaben werden nur im Browser verarbeitet. Die Seite merkt sich ausschließlich Sprache und Design. Sie liegt bei GitHub Pages. Beim Aufruf verarbeitet GitHub technische Daten wie deine IP-Adresse. Für ältere Geburtsdaten können historische Ortszeiten je nach Browser ungenau sein.</p>
         <p class="sources">Berechnungen mit <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> 2.1.19. Definitionen für <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer">Sonnenzeiten und Dämmerung</a> nach dem U.S. Naval Observatory.
-        Ortsauswahl und Zeitzonen aus <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (gefiltert und um Suchnamen ergänzt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Mondoberfläche von <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener noreferrer">NASA/GSFC, Arizona State University</a>.</p>
+        Ortsauswahl und Zeitzonen aus <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (gefiltert und um Suchnamen ergänzt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
       </div>
     </div>
   </dialog>
