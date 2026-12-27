@@ -315,6 +315,48 @@ form .primary { margin-top: 20px }
 @keyframes aermel { 45% { transform: rotate(-31deg) } 78% { transform: rotate(5deg) } to { transform: none } }
 @keyframes wehen { 50% { transform: rotate(2.6deg) skewX(-2deg) } }
 @keyframes wiegen { 50% { transform: rotate(4deg) } }
+/* Tierkreis: allgemeine Gelenke, siehe tierkreis.js */
+.gelenk, .auftritt, .flamme, .gezeit { transform-box: view-box }
+.gelenk { transform-origin: var(--o); transform: rotate(var(--von)) }
+.spielt .gelenk { animation: heben 1.4s var(--t) cubic-bezier(.4, 0, .2, 1.15) forwards, pendeln var(--d) calc(var(--t) + 1.5s) ease-in-out infinite }
+@keyframes pendeln { 50% { transform: rotate(var(--amp)) } }
+.auftritt { transform: translate(var(--x), var(--y)) }
+.spielt .auftritt { animation: heben 1.5s var(--t) cubic-bezier(.3, 0, .2, 1) forwards, treiben var(--d) calc(var(--t) + 1.6s) ease-in-out infinite }
+@keyframes treiben { 50% { transform: translate(var(--ax), var(--ay)) } }
+.flamme { transform-origin: 292px 176px }
+.spielt .flamme { animation: lodern 2.6s calc(3s + var(--i) * -.37s) ease-in-out infinite }
+@keyframes lodern { 50% { transform: scale(1.16, .94) rotate(4deg) } }
+.gezeit { animation: gezeit var(--d) ease-in-out infinite }
+@keyframes gezeit { 50% { transform: translate(22px, 3px) } }
+.ausgleich { transform-box: view-box; transform-origin: var(--o); transform: rotate(calc(var(--s) * 16deg)) }
+.spielt .ausgleich { animation: ausgleich 4.6s 2.5s ease-in-out forwards }
+@keyframes ausgleich {
+  20% { transform: rotate(calc(var(--s) * -13deg)) } 40% { transform: rotate(calc(var(--s) * 9deg)) } 58% { transform: rotate(calc(var(--s) * -6deg)) }
+  74% { transform: rotate(calc(var(--s) * 3.5deg)) } 88% { transform: rotate(calc(var(--s) * -1.5deg)) } to { transform: none }
+}
+.ring { transform-box: fill-box; transform-origin: center; opacity: 0 }
+.spielt .ring { animation: ring 3.2s calc(3.6s + var(--i) * 1.6s) ease-out infinite }
+@keyframes ring { 0% { opacity: .9; transform: scale(.4) } 100% { opacity: 0; transform: scale(2.2) } }
+.sehne { fill: none; stroke: var(--washi); stroke-width: 1.8; opacity: 0 }
+.pfeil { transform: translate(24px, -8px) }
+.spielt .pfeil { animation: spannen 1.1s 2.6s ease-in-out forwards, fliegen .55s 4.1s cubic-bezier(.5, 0, .9, .6) forwards }
+.spielt .sehne.gespannt { animation: erscheinen .2s 3.5s forwards, verschwinden .05s 4.1s forwards }
+.spielt .sehne.los { animation: erscheinen .3s 2s forwards, verschwinden .1s 3.5s forwards, erscheinen .05s 4.12s forwards, sirren .09s 4.15s 6 alternate }
+@keyframes spannen { to { transform: none } }
+@keyframes fliegen { to { transform: translate(286px, -90px) } }
+@keyframes sirren { from { transform: translate(-1.5px, .5px) } to { transform: translate(1.5px, -.5px) } }
+.strom { clip-path: inset(0 0 100% 0) }
+.spielt .strom { animation: giessen 1.1s 3.9s cubic-bezier(.5, 0, .9, .7) forwards }
+@keyframes giessen { to { clip-path: inset(-5% -5% -5% -5%) } }
+.fluss { fill: none; stroke: var(--washi); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 26 18 }
+.spielt .fluss { animation: fluss 1.1s linear infinite }
+@keyframes fluss { from { stroke-dashoffset: 44 } to { stroke-dashoffset: 0 } }
+.tropfen { opacity: 0 }
+.spielt .tropfen { animation: tropfen 1.3s calc(2.3s + var(--i) * .05s) ease-out forwards }
+@keyframes tropfen { 0% { opacity: 1; transform: none } 60% { opacity: 1; transform: translate(var(--x), var(--y)) } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.4), calc(var(--y) * .2)) } }
+.hauch { opacity: 0 }
+.spielt .hauch { animation: hauch 3.4s calc(4.2s + var(--i) * .3s) ease-out infinite }
+@keyframes hauch { 0% { opacity: 0; transform: none } 15% { opacity: .9 } 60%, 100% { opacity: 0; transform: translate(-22px, -5px) } }
 .haar { transform-origin: 130px 130px }
 .spielt .haar { animation: haar 6s 2.4s ease-in-out infinite }
 @keyframes haar { 50% { transform: rotate(1.8deg) skewX(2deg) } }
@@ -389,7 +431,10 @@ body.landet #reise-weiter { opacity: 0 }
   #ring, .tuer { transition: none }
   #sternblatt, .halm { animation: none }
   .spielt :is(.strich, .farbe, .arm, .aermel, .garbe, .kopf, .spica > *, .sternlinie, .sternpunkt, .lid.auf) { animation-duration: .01s; animation-delay: 0s; animation-iteration-count: 1 }
-  .spielt :is(.haar, .spreu, .lid.zu) { animation: none }
+  .spielt :is(.haar, .spreu, .lid.zu, .flamme, .hauch, .ring, .tropfen, .fluss, .sehne), .gezeit { animation: none }
+  :is(.gelenk, .auftritt, .ausgleich, .pfeil) { transform: none; animation: none !important }
+  .sehne.gespannt { opacity: 1 }
+  .strom { clip-path: none; animation: none !important }
 }
 body:has(dialog[open]) { overflow: hidden }
 dialog {
